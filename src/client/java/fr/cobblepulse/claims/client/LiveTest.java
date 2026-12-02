@@ -17,7 +17,9 @@ import fr.cobblepulse.claims.client.screen.AdminPermissionsConfigScreen;
 import fr.cobblepulse.claims.client.screen.ClaimInfoScreen;
 import fr.cobblepulse.claims.client.screen.ClaimManagerScreen;
 import fr.cobblepulse.claims.client.screen.ClientOptionsScreen;
+import fr.cobblepulse.claims.client.screen.BlockPickerScreen;
 import fr.cobblepulse.claims.client.screen.DashboardScreen;
+import fr.cobblepulse.claims.client.screen.MineScreen;
 import fr.cobblepulse.claims.net.Payloads;
 import fr.cobblepulse.claims.tools.ModItems;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -427,6 +429,96 @@ final class LiveTest {
             ClientState.CLAIMS.remove(-4241);
             ClientState.CLAIMS.remove(-4242);
             ClientState.version++;
+        });
+        // zone de minage (02/12) sur la parcelle X+2..X+6 / Z+2..Z+6 : creation par l'ecran, selecteur de blocs, melange
+        step(mc -> {
+            mc.setScreen(null);
+            cmd(mc, "tp @s " + (X + 4) + " " + (Y + 1) + " " + (Z + 4) + " 0 30");
+        });
+        step(mc -> cmd(mc, "claimadmin mine"));
+        step(mc -> {
+            MineScreen s = mc.screen instanceof MineScreen m ? m : null;
+            check("mine_ecran_creation", s != null && s.claimId() == subId && !s.data().get("isMine").getAsBoolean(), String.valueOf(mc.screen));
+            shot(mc, "live_24_mine_creation");
+            if (s != null) {
+                s.testSetBox("ymin", String.valueOf(Y - 12));
+                s.testSetBox("ymax", String.valueOf(Y));
+                s.testCreate();
+            }
+        });
+        step(80, mc -> {
+            MineScreen s = mc.screen instanceof MineScreen m ? m : null;
+            boolean mine = s != null && s.data().get("isMine").getAsBoolean();
+            check("mine_creee_par_ecran", mine && s.rows().size() >= 10, s == null ? String.valueOf(mc.screen) : String.valueOf(s.lastResult()));
+            var floor = mc.level.getBlockState(new BlockPos(X + 4, Y - 13, Z + 4));
+            var wall = mc.level.getBlockState(new BlockPos(X + 2, Y - 5, Z + 4));
+            var inner = mc.level.getBlockState(new BlockPos(X + 4, Y - 5, Z + 4));
+            check("mine_sceau_bedrock", floor.is(net.minecraft.world.level.block.Blocks.BEDROCK) && wall.is(net.minecraft.world.level.block.Blocks.BEDROCK)
+                    && !inner.isAir() && !inner.is(net.minecraft.world.level.block.Blocks.BEDROCK), floor + " " + wall + " " + inner);
+            shot(mc, "live_25_mine_ecran");
+            if (s != null) mc.setScreen(new BlockPickerScreen(s));
+        });
+        step(mc -> {
+            BlockPickerScreen b = mc.screen instanceof BlockPickerScreen p ? p : null;
+            int total = b == null ? 0 : b.shownCount();
+            if (b != null) b.testSearch("diamant");
+            List<String> ids = b == null ? List.of() : b.shownIds();
+            check("selecteur_blocs", b != null && total > 500 && (ids.contains("minecraft:diamond_ore") || ids.contains("minecraft:diamond_block")), total + " blocs, " + ids);
+            if (b != null) b.testSearch("fire_stone");
+            List<String> mod = b == null ? List.of() : b.shownIds();
+            check("selecteur_blocs_mods", mod.contains("cobblemon:fire_stone_ore"), String.valueOf(mod));
+            shot(mc, "live_26_selecteur_blocs");
+        });
+        step(mc -> {
+            if (mc.screen instanceof BlockPickerScreen b) b.pick("minecraft:amethyst_block");
+        });
+        step(mc -> {
+            MineScreen s = mc.screen instanceof MineScreen m ? m : null;
+            MineScreen.Row last = s == null || s.rows().isEmpty() ? null : s.rows().get(s.rows().size() - 1);
+            check("selecteur_ajoute_au_melange", last != null && last.block.equals("minecraft:amethyst_block") && s.dirty(), last == null ? "" : last.block);
+            if (s != null) {
+                s.testApplyWeight("12,5");
+                check("taux_saisi", last != null && Math.abs(last.weight - 12.5) < 1e-9, last == null ? "" : String.valueOf(last.weight));
+                s.testNormalize();
+                double sum = 0;
+                for (MineScreen.Row r : s.rows()) sum += r.weight;
+                check("ramener_a_100", Math.abs(sum - 100) < 0.2, String.valueOf(sum));
+                shot(mc, "live_27_melange_modifie");
+                s.saveComposition();
+            }
+        });
+        step(mc -> {
+            MineScreen s = mc.screen instanceof MineScreen m ? m : null;
+            boolean saved = false;
+            if (s != null) for (JsonElement e : s.data().getAsJsonObject("mine").getAsJsonArray("composition"))
+                if (e.getAsJsonObject().get("block").getAsString().equals("minecraft:amethyst_block")) saved = true;
+            check("melange_enregistre", saved && !s.dirty(), s == null ? "" : String.valueOf(s.lastResult()));
+            if (s != null) {
+                s.testSetBox("time", "03:30");
+                s.testSaveSettings(true);
+            }
+        });
+        step(mc -> {
+            MineScreen s = mc.screen instanceof MineScreen m ? m : null;
+            check("heure_regeneration", s != null && "03:30".equals(s.data().getAsJsonObject("mine").get("time").getAsString()), s == null ? "" : String.valueOf(s.lastResult()));
+            if (s != null) s.testOpenPresets(true);
+        });
+        step(mc -> {
+            check("preregalges_affiches", mc.screen instanceof MineScreen s && s.presetsOpen() && s.data().getAsJsonArray("presets").size() >= 4, "");
+            shot(mc, "live_28_mine_preregalges");
+            if (mc.screen instanceof MineScreen s) s.testOpenPresets(false);
+            mc.setScreen(null);
+            ClaimsClient.pressContextKey(mc);
+        });
+        step(mc -> {
+            if (mc.screen instanceof ClaimManagerScreen s) s.selectTab("mine");
+        });
+        step(mc -> {
+            check("onglet_minage", mc.screen instanceof ClaimManagerScreen s && "mine".equals(s.currentTab()) && s.claimId() == subId, String.valueOf(mc.screen));
+            shot(mc, "live_29_onglet_minage");
+            JsonObject a = new JsonObject();
+            a.addProperty("id", subId);
+            ClaimsClient.action("mine_remove", a);
         });
         // fiche d'un tiers : le claim devient admin et le joueur n'est plus operateur
         step(mc -> {

@@ -22,6 +22,10 @@ public final class Protection {
     private Protection() {}
 
     public static boolean check(Player player, Level level, BlockPos pos, Flag f) {
+        if (player instanceof ServerPlayer p && !level.isClientSide()) {
+            Boolean mine = fr.cobblepulse.claims.mine.Mines.decide(p, level, pos, f);
+            if (mine != null) return mine;
+        }
         return check(player, level, pos.getX(), pos.getZ(), f, true);
     }
 

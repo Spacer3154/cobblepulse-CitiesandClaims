@@ -285,6 +285,8 @@ public final class Actions {
                 ClaimsNet.result(p, true, r.name() + " : total " + d.total() + " blocs, " + BlockEconomy.available(r.uuid()) + " disponibles.");
                 ClaimsNet.openAdmin(p, "economy");
             }
+            case "mine_open", "mine_create", "mine_update", "mine_composition", "mine_exit", "mine_regen", "mine_remove", "mine_preset_apply",
+                 "mine_preset_save", "mine_preset_delete" -> mine(p, action, c, o);
             case "admin_bypass" -> {
                 if (!Perms.has(p, Perms.BYPASS)) {
                     refuse(p, action, "Nœud cobblepulse.staff.bypass requis.");
@@ -305,6 +307,55 @@ public final class Actions {
             }
             default -> CobblePulseClaims.LOG.warn("[CobblePulse-Claims] Action inconnue « {} » de {}", action, p.getGameProfile().getName());
         }
+    }
+
+    // ------------------------------------------------------------------ zones de minage
+
+    private static Integer optInt(JsonObject o, String k) {
+        try {
+            return o.has(k) && !o.get(k).isJsonNull() && !o.get(k).getAsString().isBlank() ? Integer.parseInt(o.get(k).getAsString().trim()) : null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static void mine(ServerPlayer p, String action, Claim c, JsonObject o) {
+        if (!Perms.has(p, Perms.ADMIN_MINE)) {
+            refuse(p, action, "Nœud cobblepulse.admin.mine requis.");
+            return;
+        }
+        if (c == null && !action.equals("mine_preset_delete")) {
+            refuse(p, action, "Territoire introuvable.");
+            return;
+        }
+        fr.cobblepulse.claims.mine.MineOps.Res r = switch (action) {
+            case "mine_create" -> fr.cobblepulse.claims.mine.MineOps.create(p, c, optInt(o, "yMin"), optInt(o, "yMax"));
+            case "mine_update" -> {
+                Integer lo = optInt(o, "yMin"), hi = optInt(o, "yMax");
+                if (lo == null || hi == null) yield new fr.cobblepulse.claims.mine.MineOps.Res(false, "Hauteurs invalides (nombres entiers).");
+                yield fr.cobblepulse.claims.mine.MineOps.update(p, c, lo, hi, str(o, "time"), !o.has("auto") || o.get("auto").getAsBoolean());
+            }
+            case "mine_composition" -> {
+                List<fr.cobblepulse.claims.mine.Mines.Entry> l = new ArrayList<>();
+                if (o.has("list") && o.get("list").isJsonArray()) {
+                    for (JsonElement e : o.getAsJsonArray("list")) {
+                        if (!e.isJsonObject()) continue;
+                        JsonObject eo = e.getAsJsonObject();
+                        l.add(new fr.cobblepulse.claims.mine.Mines.Entry(str(eo, "block"), dbl(eo, "weight", 0)));
+                    }
+                }
+                yield fr.cobblepulse.claims.mine.MineOps.setComposition(p, c, l);
+            }
+            case "mine_exit" -> fr.cobblepulse.claims.mine.MineOps.setExit(p, c, o.has("clear") && o.get("clear").getAsBoolean());
+            case "mine_regen" -> fr.cobblepulse.claims.mine.MineOps.regen(p, c);
+            case "mine_remove" -> fr.cobblepulse.claims.mine.MineOps.remove(p, c);
+            case "mine_preset_apply" -> fr.cobblepulse.claims.mine.MineOps.applyPreset(p, c, str(o, "name"));
+            case "mine_preset_save" -> fr.cobblepulse.claims.mine.MineOps.savePreset(p, c, str(o, "name"));
+            case "mine_preset_delete" -> fr.cobblepulse.claims.mine.MineOps.deletePreset(p, str(o, "name"));
+            default -> null;
+        };
+        if (r != null) ClaimsNet.result(p, r.ok(), r.message());
+        if (c != null && ClaimManager.get(c.id) != null) ClaimsNet.openMine(p, c);
     }
 
     static boolean adminAny(ServerPlayer p) {

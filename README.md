@@ -47,7 +47,7 @@ Niveaux de confiance : **access** (boutons, leviers, lits, portes, soigneur et P
 | `cobblepulse.claims.use`, `.create`, `.city_name`, `.subclaim`, `.trust`, `.accrue` | accordé |
 | `cobblepulse.claims.limit.max_claims.<n>` (ou `.unlimited`, si `luckperms_max_claims_override`), `.max_blocks.<n>`, `.blocks_per_interval.<n>` | valeurs de `config.json` |
 | `cobblepulse.staff.bypass`, `.inspect_all`, `.convert_admin`, `.delete_others` | opérateur (niveau 2) |
-| `cobblepulse.admin.config`, `.worldborder`, `.give_blocks` | opérateur (niveau 2) |
+| `cobblepulse.admin.config`, `.worldborder`, `.give_blocks`, `.mine` | opérateur (niveau 2) |
 
 Un refus explicite dans LuckPerms l'emporte toujours. Le staff garde la possibilité de jouer normalement avec `/claimadmin bypass off`.
 
@@ -63,6 +63,16 @@ Les 83 permissions du cahier des charges (catégories A à F) plus **`cobblemon.
 - `allow_in_admin_zones` (true) : un portail situé dans un claim admin (hub, portail posé par le staff) reste utilisable par tous.
 - `message` : texte affiché dans la barre d'action.
 - Toujours actif, même avec `block_player_nether_portals: false` : un portail dont la destination est au-delà de la WorldBorder de l'autre dimension ne fonctionne pas (refusé avant toute génération du portail de sortie). Le portail de l'End n'est pas concerné.
+
+## Zones de minage (02/12)
+Claim admin ou parcelle (de n'importe quel claim) transformé en mine qui se régénère chaque jour. **Création, réglages, régénération et suppression réservés au staff** (`cobblepulse.admin.mine`, opérateur niveau 2 sans LuckPerms).
+- **Volume** : intérieur du claim, de Y bas à Y haut (profondeur réglable à l'écran). **Sceau de bedrock** : fond en Y bas − 1 sur tout le claim et murs sur son pourtour, de Y bas − 1 à Y haut ; ouvert en haut. Rien ne se casse hors du volume (ni le sceau ni plus bas), propriétaire du claim parent compris ; seul le staff en contournement y échappe.
+- **Mélange** : liste de blocs (vanilla et mods) avec un taux en % ; s'ils ne font pas 100, ils sont appliqués en proportion. Préréglages fournis : Mine classique, Mine riche, Mine des abîmes, Pierres d'évolution (minerais de Cobblemon) ; on peut en enregistrer d'autres.
+- **Régénération** : chaque jour à l'heure de la mine (sinon `default_regen_time`, fuseau `timezone`), avertissements (10 min, 1 min, 10 s par défaut), rattrapage si le serveur était éteint, remplissage progressif (`blocks_per_tick`, 4096 par défaut). Les joueurs présents vont à la sortie (réglable, sinon au-dessus du centre) ; objets au sol et Pokémon sauvages du volume retirés, Pokémon des joueurs déplacés.
+- **Règles** : casser dans le volume pour tous ; poser seulement `allowed_place` (torches, lanternes, échelles, échafaudages) ; pas de parcelle dans une mine ; une mine (ou un claim qui en contient une) ne se supprime et ne se redimensionne que par le staff.
+- **Écran** : onglet « Minage » de l'écran de gestion (staff), ou `/claimadmin mine` dans le territoire : profondeur, heure, quotidienne / manuelle, sortie, état, mélange (sélecteur de tous les blocs avec recherche et filtre par mod, taux, « Ramener à 100 % »), préréglages, régénérer maintenant, retirer.
+- **Commandes** : `/claimadmin mine [ouvrir|info|creer [ymin ymax]|regenerer|sortie [retirer]|retirer]`.
+- **Config** : `config/cobblepulse/claims/mines.json` (réglages, préréglages et chaque mine par identifiant de claim), modifiable à la main puis `/claimadmin reload`.
 
 ## Cartes
 JourneyMap (API v2, `PolygonOverlay`), Xaero's Minimap et Xaero's World Map (surlignage au bloc près) : territoires colorés par relation, infobulles au survol (nom, propriétaire, tag de clan), tracé de la WorldBorder. Les connecteurs ne se chargent que si la carte est installée.

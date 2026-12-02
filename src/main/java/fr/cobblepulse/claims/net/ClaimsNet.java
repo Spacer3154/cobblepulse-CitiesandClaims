@@ -133,6 +133,14 @@ public final class ClaimsNet {
         open(p, "dashboard", Views.dashboard(p));
     }
 
+    public static void openMine(ServerPlayer p, Claim c) {
+        if (!hasClient(p)) {
+            Msg.info(p, "Écran de la mine : client CobblePulse requis. Commandes : /claimadmin mine.");
+            return;
+        }
+        open(p, "mine", fr.cobblepulse.claims.mine.MineViews.mine(p, c));
+    }
+
     public static void openAdmin(ServerPlayer p, String tab) {
         if (!hasClient(p)) {
             Msg.info(p, "Interface d'administration : client CobblePulse requis. Commandes : /claimadmin.");

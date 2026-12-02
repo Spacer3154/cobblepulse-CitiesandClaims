@@ -292,6 +292,10 @@ public final class SelfTest {
         step(2, SelfTest::adminZones);
         step(2, SelfTest::borders);
         step(2, SelfTest::portals);
+        step(2, SelfTest::minesSetup);
+        step(6, SelfTest::minesFilled);
+        step(6, SelfTest::minesRules);
+        step(4, SelfTest::minesSchedule);
         step(2, SelfTest::integrations);
         step(2, SelfTest::actions);
         step(2, SelfTest::spatialIndex);
@@ -836,6 +840,169 @@ public final class SelfTest {
         staff.setPos(staffPos.x, staffPos.y, staffPos.z);
     }
 
+    // ------------------------------------------------------------------ Zones de minage (02/12)
+
+    private static Claim mineClaim, mineHost, mineSub, carolClaim;
+    private static final int MX = X0 + 200, MZ = Z0 + 200, MY0 = 180, MY1 = 189;
+
+    private static void minesSetup() {
+        check("mines_config", Files.exists(ClaimsConfig.dir().resolve("mines.json")) && fr.cobblepulse.claims.mine.Mines.settings().presets.size() >= 4
+                && Perms.allNodes().contains(Perms.ADMIN_MINE), "");
+        for (Claim c : new ArrayList<>(ClaimManager.all()))
+            if (c.dimension.equals("minecraft:overworld") && c.overlaps(MX - 10, MZ - 10, MX + 140, MZ + 40)) ClaimManager.delete(c);
+        for (int cx = (MX - 2) >> 4; cx <= (MX + 140) >> 4; cx++) for (int cz = (MZ - 2) >> 4; cz <= (MZ + 30) >> 4; cz++) level.getChunk(cx, cz);
+        ClaimManager.Result r = ClaimManager.create(staff, "minecraft:overworld", MX, MZ, MX + 19, MZ + 19, true);
+        mineClaim = r.claim();
+        check("mine_claim_admin", r.ok(), r.message());
+        if (mineClaim == null) return;
+        // refus : sans permission, claim joueur, trop petit, trop bas
+        fr.cobblepulse.claims.mine.MineOps.Res noPerm = fr.cobblepulse.claims.mine.MineOps.create(alice, mineClaim, MY0, MY1);
+        check("mine_reservee_staff", !noPerm.ok() && fr.cobblepulse.claims.mine.Mines.of(mineClaim) == null, noPerm.message());
+        check("mine_refus_claim_joueur", fr.cobblepulse.claims.mine.Mines.validate(home, MY0, MY1, level) != null, "");
+        check("mine_refus_trop_bas", fr.cobblepulse.claims.mine.Mines.validate(mineClaim, level.getMinBuildHeight(), MY1, level) != null, "");
+        check("mine_refus_hauteurs", fr.cobblepulse.claims.mine.Mines.validate(mineClaim, MY1, MY0, level) != null, "");
+        // un objet et un Pokemon sauvage dans le volume : nettoyes au remplissage
+        ItemEntity junk = new ItemEntity(level, MX + 5.5, MY0 + 3, MZ + 5.5, new ItemStack(Items.DIRT));
+        level.addFreshEntity(junk);
+        alice.setPos(MX + 6.5, MY0 + 2, MZ + 6.5);
+        fr.cobblepulse.claims.mine.MineOps.Res ok = fr.cobblepulse.claims.mine.MineOps.create(staff, mineClaim, MY0, MY1);
+        check("mine_creee", ok.ok() && fr.cobblepulse.claims.mine.Mines.of(mineClaim) != null && fr.cobblepulse.claims.mine.MineRegen.running(mineClaim.id), ok.message());
+        check("mine_objets_nettoyes", junk.isRemoved(), "");
+        check("mine_joueur_evacue", Math.abs(alice.getY() - (MY1 + 1)) < 0.01 && Math.abs(alice.getX() - (MX + 9.5)) < 0.01, alice.position().toString());
+    }
+
+    private static void minesFilled() {
+        if (mineClaim == null) return;
+        fr.cobblepulse.claims.mine.Mines.Mine m = fr.cobblepulse.claims.mine.Mines.of(mineClaim);
+        check("mine_remplie", !fr.cobblepulse.claims.mine.MineRegen.running(mineClaim.id), "");
+        boolean floor = true, walls = true, inner = true;
+        java.util.Set<String> mix = new java.util.HashSet<>();
+        for (var e : m.composition) mix.add(e.block);
+        for (int x = MX; x <= MX + 19; x++) {
+            for (int z = MZ; z <= MZ + 19; z++) {
+                if (!level.getBlockState(new BlockPos(x, MY0 - 1, z)).is(Blocks.BEDROCK)) floor = false;
+                boolean edge = x == MX || x == MX + 19 || z == MZ || z == MZ + 19;
+                for (int y = MY0; y <= MY1; y++) {
+                    BlockState s = level.getBlockState(new BlockPos(x, y, z));
+                    if (edge && !s.is(Blocks.BEDROCK)) walls = false;
+                    if (!edge && !mix.contains(BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString())) inner = false;
+                }
+            }
+        }
+        check("mine_sceau_fond", floor, "");
+        check("mine_sceau_murs", walls, "");
+        check("mine_interieur_melange", inner, "");
+        check("mine_dessus_ouvert", !level.getBlockState(new BlockPos(MX + 5, MY1 + 1, MZ + 5)).is(Blocks.BEDROCK), "");
+        // melange 50 / 50 puis regeneration manuelle
+        List<fr.cobblepulse.claims.mine.Mines.Entry> l = new ArrayList<>();
+        l.add(new fr.cobblepulse.claims.mine.Mines.Entry("minecraft:stone", 50));
+        l.add(new fr.cobblepulse.claims.mine.Mines.Entry("minecraft:diamond_ore", 50));
+        l.add(new fr.cobblepulse.claims.mine.Mines.Entry("pasunmod:inconnu", 10));
+        fr.cobblepulse.claims.mine.MineOps.Res c = fr.cobblepulse.claims.mine.MineOps.setComposition(staff, mineClaim, l);
+        check("mine_melange_bloc_inconnu_ignore", c.ok() && m.composition.size() == 2, c.message());
+        fr.cobblepulse.claims.mine.MineOps.Res r = fr.cobblepulse.claims.mine.MineOps.regen(staff, mineClaim);
+        check("mine_regeneration_manuelle", r.ok(), r.message());
+    }
+
+    private static void minesRules() {
+        if (mineClaim == null) return;
+        int diamonds = 0, n = 0;
+        for (int x = MX + 1; x < MX + 19; x++) for (int z = MZ + 1; z < MZ + 19; z++) for (int y = MY0; y <= MY1; y++) {
+            n++;
+            if (level.getBlockState(new BlockPos(x, y, z)).is(Blocks.DIAMOND_ORE)) diamonds++;
+        }
+        double share = diamonds / (double) n;
+        check("mine_taux_respectes", share > 0.44 && share < 0.56, String.format(java.util.Locale.ROOT, "%.3f sur %d blocs", share, n));
+        BlockPos inside = new BlockPos(MX + 5, MY0 + 4, MZ + 5);
+        check("mine_casse_volume", Protection.check(alice, level, inside, Flags.BLOCK_BREAK), "");
+        check("mine_casse_fond_refusee", !Protection.check(alice, level, new BlockPos(MX + 5, MY0 - 1, MZ + 5), Flags.BLOCK_BREAK), "");
+        check("mine_casse_dessous_refusee", !Protection.check(alice, level, new BlockPos(MX + 5, MY0 - 3, MZ + 5), Flags.BLOCK_BREAK), "");
+        check("mine_casse_mur_refusee", !Protection.check(alice, level, new BlockPos(MX, MY0 + 4, MZ + 5), Flags.BLOCK_BREAK), "");
+        check("mine_casse_dessus_refusee", !Protection.check(alice, level, new BlockPos(MX + 5, MY1 + 2, MZ + 5), Flags.BLOCK_BREAK), "");
+        check("mine_pose_torche", Boolean.TRUE.equals(fr.cobblepulse.claims.mine.Mines.placeDecision(alice, level, inside, Blocks.TORCH)), "");
+        check("mine_pose_pierre_refusee", Boolean.FALSE.equals(fr.cobblepulse.claims.mine.Mines.placeDecision(alice, level, inside, Blocks.STONE)), "");
+        check("mine_staff_contourne", fr.cobblepulse.claims.mine.Mines.decide(staff, level, new BlockPos(MX + 5, MY0 - 1, MZ + 5), Flags.BLOCK_BREAK) == null, "");
+        // vraie casse par un joueur (survie) : dans le volume oui, le fond non
+        alice.setGameMode(GameType.SURVIVAL);
+        alice.setPos(MX + 5.5, MY0 + 5, MZ + 5.5);
+        BlockPos br = new BlockPos(MX + 5, MY0 + 4, MZ + 6);
+        check("mine_casse_reelle", alice.gameMode.destroyBlock(br) && level.getBlockState(br).isAir(), level.getBlockState(br).toString());
+        alice.setGameMode(GameType.CREATIVE);
+        BlockPos bed = new BlockPos(MX + 6, MY0 - 1, MZ + 6);
+        check("mine_fond_incassable_creatif", !alice.gameMode.destroyBlock(bed) && level.getBlockState(bed).is(Blocks.BEDROCK), level.getBlockState(bed).toString());
+        alice.setGameMode(GameType.SURVIVAL);
+        // pas de parcelle dans une mine
+        ClaimManager.Result sub = ClaimManager.createSub(staff, mineClaim, MX + 2, MZ + 2, MX + 6, MZ + 6);
+        check("mine_pas_de_parcelle", !sub.ok(), sub.message());
+        // parcelle de minage dans le claim d'un joueur (creee par le staff)
+        BlockEconomy.get(carol.getUUID()).accrued += 2000;
+        ClaimManager.Result cr = ClaimManager.create(carol, "minecraft:overworld", MX + 100, MZ, MX + 119, MZ + 19, false);
+        carolClaim = cr.claim();
+        check("mine_claim_joueur_hote", cr.ok(), cr.message());
+        if (carolClaim == null) return;
+        ClaimManager.Result s = ClaimManager.createSub(staff, carolClaim, MX + 102, MZ + 2, MX + 110, MZ + 10);
+        mineSub = s.claim();
+        fr.cobblepulse.claims.mine.MineOps.Res ms = mineSub == null ? null : fr.cobblepulse.claims.mine.MineOps.create(staff, mineSub, MY0, MY0 + 4);
+        check("mine_parcelle", ms != null && ms.ok() && fr.cobblepulse.claims.mine.Mines.of(mineSub) != null, ms == null ? s.message() : ms.message());
+        if (mineSub == null) return;
+        for (int i = 0; i < 20 && fr.cobblepulse.claims.mine.MineRegen.running(mineSub.id); i++) fr.cobblepulse.claims.mine.MineRegen.tick(server);
+        ClaimOps.Res del = ClaimOps.delete(carol, mineSub);
+        ClaimOps.Res delTop = ClaimOps.delete(carol, carolClaim);
+        check("mine_parcelle_suppression_staff", !del.ok() && !delTop.ok() && ClaimManager.get(mineSub.id) != null, del.message());
+        ClaimManager.Result rs = ClaimManager.resize(carol, mineSub, MX + 102, MZ + 2, MX + 112, MZ + 12);
+        check("mine_parcelle_redimension_staff", !rs.ok(), rs.message());
+        check("mine_parcelle_proprietaire_soumis", !Protection.check(carol, level, new BlockPos(MX + 105, MY0 - 1, MZ + 5), Flags.BLOCK_BREAK)
+                && Protection.check(carol, level, new BlockPos(MX + 105, MY0 + 2, MZ + 5), Flags.BLOCK_BREAK), "");
+        // vue de l'ecran
+        JsonObject v = fr.cobblepulse.claims.mine.MineViews.mine(staff, mineClaim);
+        check("mine_vue_ecran", v.get("isMine").getAsBoolean() && v.getAsJsonObject("mine").getAsJsonArray("composition").size() == 2
+                && Math.abs(v.getAsJsonObject("mine").getAsJsonArray("composition").get(0).getAsJsonObject().get("percent").getAsDouble() - 50) < 1e-6, "");
+        JsonObject a = new JsonObject();
+        a.addProperty("id", mineClaim.id);
+        a.addProperty("yMin", String.valueOf(MY0));
+        a.addProperty("yMax", String.valueOf(MY1));
+        a.addProperty("time", "4h15");
+        a.addProperty("auto", true);
+        Actions.handle(staff, "mine_update", a);
+        check("mine_action_reglages", "04:15".equals(fr.cobblepulse.claims.mine.Mines.of(mineClaim).regen_time), fr.cobblepulse.claims.mine.Mines.of(mineClaim).regen_time);
+        Actions.handle(bob, "mine_regen", a);
+        check("mine_action_refusee_joueur", !fr.cobblepulse.claims.mine.MineRegen.running(mineClaim.id), "");
+    }
+
+    private static void minesSchedule() {
+        if (mineClaim == null) return;
+        // heure passee et derniere regeneration ancienne : la planification relance la mine
+        fr.cobblepulse.claims.mine.Mines.Mine m = fr.cobblepulse.claims.mine.Mines.of(mineClaim);
+        java.time.ZonedDateTime now = java.time.ZonedDateTime.now(java.time.ZoneId.of(fr.cobblepulse.claims.mine.Mines.settings().timezone));
+        java.time.ZonedDateTime past = now.minusMinutes(2);
+        m.regen_time = String.format("%02d:%02d", past.getHour(), past.getMinute());
+        m.last_regen = 0;
+        fr.cobblepulse.claims.mine.MineRegen.testSkipStartupGrace();
+        fr.cobblepulse.claims.mine.MineRegen.second(server);
+        check("mine_planification_quotidienne", fr.cobblepulse.claims.mine.MineRegen.running(mineClaim.id) && m.last_regen > 0, "");
+        long before = m.last_regen;
+        fr.cobblepulse.claims.mine.MineRegen.second(server);
+        check("mine_planification_une_fois", m.last_regen == before, "");
+        m.regen_time = "";
+        fr.cobblepulse.claims.mine.Mines.save();
+        // suppression du claim joueur (interne) : sa mine disparait aussi
+        if (carolClaim != null) {
+            int sid = mineSub == null ? -1 : mineSub.id;
+            ClaimManager.delete(carolClaim);
+            check("mine_supprimee_avec_claim", fr.cobblepulse.claims.mine.Mines.get(sid) == null, "");
+        }
+    }
+
+    private static void minesPersist() {
+        boolean found = false;
+        for (var e : fr.cobblepulse.claims.mine.Mines.all().entrySet()) {
+            Claim c = ClaimManager.get(Integer.parseInt(e.getKey()));
+            if (c == null) continue;
+            for (var en : e.getValue().composition) if (en.block.equals("minecraft:diamond_ore") && en.weight == 50) found = true;
+        }
+        check("persistance_mine", found, String.valueOf(fr.cobblepulse.claims.mine.Mines.all().keySet()));
+    }
+
     // ------------------------------------------------------------------ Clans, vues, actions
 
     private static void integrations() {
@@ -975,6 +1142,7 @@ public final class SelfTest {
     // ================================================================== phase 2
 
     private static void phase2() {
+        step(1, SelfTest::minesPersist);
         step(1, () -> {
             JsonObject e;
             try {

@@ -35,6 +35,8 @@ public final class Perms {
     public static final String ADMIN_CONFIG = "cobblepulse.admin.config";
     public static final String ADMIN_WORLDBORDER = "cobblepulse.admin.worldborder";
     public static final String ADMIN_GIVE_BLOCKS = "cobblepulse.admin.give_blocks";
+    /** Creer, regler, regenerer et supprimer les zones de minage. */
+    public static final String ADMIN_MINE = "cobblepulse.admin.mine";
 
     private static final boolean LUCKPERMS = FabricLoader.getInstance().isModLoaded("luckperms");
     private static final Set<String> PLAYER_NODES = Set.of(USE, CREATE, CITY_NAME, SUBCLAIM, TRUST, ACCRUE);
@@ -152,6 +154,6 @@ public final class Perms {
 
     public static Set<String> allNodes() {
         return new HashSet<>(Set.of(USE, CREATE, CITY_NAME, SUBCLAIM, TRUST, ACCRUE, BYPASS, INSPECT_ALL, CONVERT_ADMIN, DELETE_OTHERS,
-                ADMIN_CONFIG, ADMIN_WORLDBORDER, ADMIN_GIVE_BLOCKS));
+                ADMIN_CONFIG, ADMIN_WORLDBORDER, ADMIN_GIVE_BLOCKS, ADMIN_MINE));
     }
 }

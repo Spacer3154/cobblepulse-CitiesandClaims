@@ -155,6 +155,8 @@ public final class ClaimOps {
         TrustLevel lvl = Access.trust(c, p.getUUID());
         boolean own = lvl == TrustLevel.OWNER || (c.isSub() && lvl.atLeast(TrustLevel.MANAGER));
         if (!own && !Perms.has(p, Perms.DELETE_OTHERS)) return Res.no("Vous ne pouvez pas supprimer ce territoire.");
+        if (fr.cobblepulse.claims.mine.Mines.touches(c) && !Perms.has(p, Perms.ADMIN_MINE))
+            return Res.no("Ce territoire est (ou contient) une zone de minage : suppression réservée au staff (cobblepulse.admin.mine).");
         String n = c.displayName();
         ClaimManager.delete(c);
         return Res.ok((c.isSub() ? "Parcelle « " : "Territoire « ") + n + " » supprimé" + (c.isSub() || c.isAdmin() ? "." : " : " + c.area() + " blocs rendus."));
@@ -173,6 +175,7 @@ public final class ClaimOps {
         if (!Perms.has(p, Perms.CONVERT_ADMIN)) return Res.no("Permission cobblepulse.staff.convert_admin requise.");
         Claim top = ClaimManager.top(c);
         if (!top.isAdmin()) return Res.no("Ce n'est pas un claim admin.");
+        if (fr.cobblepulse.claims.mine.Mines.get(top.id) != null) return Res.no("C'est une zone de minage : retirez d'abord la mine.");
         if (owner == null) {
             owner = top.formerOwner;
             name = top.formerOwnerName;

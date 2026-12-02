@@ -111,7 +111,9 @@ public final class Views {
         perms.addProperty("settings", Perms.has(p, Perms.ADMIN_CONFIG) || (top.isAdmin() && staff));
         perms.addProperty("subclaim", Perms.has(p, Perms.SUBCLAIM) || staff);
         perms.addProperty("tp", Perms.has(p, Perms.INSPECT_ALL));
+        perms.addProperty("mine", Perms.has(p, Perms.ADMIN_MINE));
         o.add("perms", perms);
+        o.addProperty("isMine", fr.cobblepulse.claims.mine.Mines.of(c) != null);
         o.add("flags", flags(p, c));
         JsonObject cmd = new JsonObject();
         cmd.addProperty("mode", c.commands.mode);

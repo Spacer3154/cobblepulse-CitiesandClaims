@@ -48,6 +48,11 @@ public class ClaimManagerScreen extends BaseScreen {
         tabs.add(new String[]{"members", "Membres & Rôles"});
         tabs.add(new String[]{"subs", "Parcelles"});
         if (perm("settings")) tabs.add(new String[]{"settings", "Réglages admin"});
+        if (perm("mine") && ("ADMIN".equals(cs("type")) || isSub())) tabs.add(new String[]{"mine", "Minage"});
+    }
+
+    private boolean isMine() {
+        return data.has("isMine") && data.get("isMine").getAsBoolean();
     }
 
     public int claimId() {
@@ -156,6 +161,7 @@ public class ClaimManagerScreen extends BaseScreen {
             case "members" -> renderMembers(g, mx, my, x, y, w, h);
             case "subs" -> renderSubs(g, mx, my, x, y, w, h);
             case "settings" -> renderSettings(g, x, y, w, h);
+            case "mine" -> renderMine(g, x, y, w, h);
             default -> renderGeneral(g, mx, my, x, y, w, h);
         }
     }
@@ -175,7 +181,7 @@ public class ClaimManagerScreen extends BaseScreen {
         String[][] rows = {
                 {"Propriétaire", cs("owner")},
                 {"Clan", "ADMIN".equals(cs("type")) ? "—" : clan},
-                {"Typologie", "ADMIN".equals(cs("type")) ? "Claim d'administration" : isSub() ? "Parcelle de « " + cs("parentName") + " »"
+                {"Typologie", isMine() ? "Zone de minage" : "ADMIN".equals(cs("type")) ? "Claim d'administration" : isSub() ? "Parcelle de « " + cs("parentName") + " »"
                         : claim().get("named").getAsBoolean() ? "Ville" : "Claim joueur"},
                 {"Superficie", ci("area") + " blocs (" + (ci("maxX") - ci("minX") + 1) + " × " + (ci("maxZ") - ci("minZ") + 1) + ")"},
                 {"Limites", "(" + ci("minX") + ", " + ci("minZ") + ") → (" + ci("maxX") + ", " + ci("maxZ") + ")"},
@@ -630,6 +636,24 @@ public class ClaimManagerScreen extends BaseScreen {
         button(g, x + 174, y + 82, 70, 14, "Appliquer", UiKit.OK, true, () -> send("set_setting", args("id", ci("id"), "key", "level_cap", "value", boxValue("cap"))),
                 "admin.level_cap : niveau imposé en combat");
         g.drawString(font, "Arène : admin.pvp_arena soigne les équipes avant et après chaque combat.", x, y + 110, UiKit.DIM, false);
+    }
+
+    // ------------------------------------------------------------------ Zone de minage (staff)
+
+    private void renderMine(GuiGraphics g, int x, int y, int w, int h) {
+        String[] lines = isMine()
+                ? new String[]{"Ce territoire est une zone de minage.", "Profondeur, heure de régénération, sortie et mélange de blocs se règlent dans l'écran de la mine."}
+                : new String[]{"Transformer ce territoire en zone de minage (staff uniquement) :",
+                "le volume choisi est rempli d'un mélange de minerais, de roches et de pierres, régénéré chaque jour,",
+                "et enfermé dans un sceau de bedrock (fond et murs sur le pourtour) : impossible de creuser plus bas.",
+                "Les joueurs y cassent librement mais ne posent que torches, lanternes, échelles et échafaudages."};
+        int ly = y + 4;
+        for (String l : lines) {
+            g.drawString(font, trim(l, w - 8), x + 4, ly, l == lines[0] ? UiKit.TEXT : UiKit.MUTED, false);
+            ly += 12;
+        }
+        autoButton(g, x + 4, ly + 8, isMine() ? "Ouvrir l'écran de la mine" : "Créer une zone de minage…", UiKit.GOLD, true,
+                () -> send("mine_open", args("id", ci("id"))), "cobblepulse.admin.mine");
     }
 
     /** Tests : saisie du nom de ville puis Entree, comme un joueur. */

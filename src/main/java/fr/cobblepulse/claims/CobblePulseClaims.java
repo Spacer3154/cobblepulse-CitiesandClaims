@@ -61,6 +61,7 @@ public final class CobblePulseClaims implements ModInitializer {
         ClaimsNet.registerTypes();
         ClaimsNet.registerServer();
         ProtectionEvents.register();
+        ClaimManager.REMOVED.add(c -> fr.cobblepulse.claims.mine.Mines.remove(c.id));
         CobblemonHooks.register();
         CommandRegistrationCallback.EVENT.register((d, registry, env) -> {
             ClaimCommands.register(d);
@@ -74,6 +75,7 @@ public final class CobblePulseClaims implements ModInitializer {
             ClaimManager.load();
             BlockEconomy.load();
             WorldBorders.registerLevels(s);
+            fr.cobblepulse.claims.mine.Mines.load();
             ClanBridge.available();
             LOG.info("[CobblePulse-Claims] Prêt : {} permissions de claim, {} WorldBorders, {} joueurs connus", Flags.all().size(),
                     WorldBorders.all().size(), BlockEconomy.all().size());
@@ -132,12 +134,14 @@ public final class CobblePulseClaims implements ModInitializer {
 
         ServerTickEvents.END_SERVER_TICK.register(s -> {
             ticks++;
+            fr.cobblepulse.claims.mine.MineRegen.tick(s);
             if (ticks % 4 == 0) ZoneTracker.tick(s);
             if (ticks % 5 == 0) WorldBorders.tick(s);
             if (ticks % 20 == 0) {
                 BlockEconomy.tickSecond(s);
                 WorldBorders.tickEntities(s);
                 FakeVisuals.tick(s);
+                fr.cobblepulse.claims.mine.MineRegen.second(s);
             }
             if (ticks % 600 == 0) {
                 ClanBridge.invalidate();

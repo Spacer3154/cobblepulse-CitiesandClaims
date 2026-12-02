@@ -31,7 +31,9 @@ public abstract class BlockItemMixin {
         Block block = getBlock();
         Flag f = Interactions.forPlace(block);
         BlockPos pos = ctx.getClickedPos();
-        boolean ok = Protection.check(p, ctx.getLevel(), pos, f);
+        Boolean mine = fr.cobblepulse.claims.mine.Mines.placeDecision(p, ctx.getLevel(), pos, block);
+        boolean ok = mine != null ? mine : Protection.check(p, ctx.getLevel(), pos, f);
+        if (mine != null && ok) return;
         if (ok && (block instanceof DoorBlock || block instanceof DoublePlantBlock)) ok = Protection.check(p, ctx.getLevel(), pos.above(), f);
         if (ok && block instanceof BedBlock) ok = Protection.check(p, ctx.getLevel(), pos.relative(ctx.getHorizontalDirection()), f);
         if (!ok) {

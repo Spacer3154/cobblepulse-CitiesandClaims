@@ -202,6 +202,7 @@ public final class ClaimManager {
     public static Result createSub(ServerPlayer actor, Claim parent, int x1, int z1, int x2, int z2) {
         if (parent == null) return Result.fail("Aucun claim principal ici.");
         parent = top(parent);
+        if (fr.cobblepulse.claims.mine.Mines.get(parent.id) != null) return Result.fail("Pas de parcelle dans une zone de minage.");
         int minX = Math.min(x1, x2), maxX = Math.max(x1, x2), minZ = Math.min(z1, z2), maxZ = Math.max(z1, z2);
         if (actor != null && !Perms.has(actor, Perms.SUBCLAIM) && !Perms.staff(actor)) return Result.fail("Vous n'avez pas le droit de créer des parcelles.");
         if (!parent.containsRect(minX, minZ, maxX, maxZ)) return Result.fail("Une parcelle doit être entièrement dans le claim principal.");
@@ -225,6 +226,8 @@ public final class ClaimManager {
 
     /** Redimensionnement (claim principal ou sous-zone). Le cout est porte par le proprietaire. */
     public static Result resize(ServerPlayer actor, Claim c, int x1, int z1, int x2, int z2) {
+        if (fr.cobblepulse.claims.mine.Mines.touches(c) && (actor == null || !Perms.has(actor, Perms.ADMIN_MINE)))
+            return Result.fail("Zone de minage : seul le staff (cobblepulse.admin.mine) peut la redimensionner.");
         int minX = Math.min(x1, x2), maxX = Math.max(x1, x2), minZ = Math.min(z1, z2), maxZ = Math.max(z1, z2);
         if (c.isSub()) {
             Claim parent = top(c);

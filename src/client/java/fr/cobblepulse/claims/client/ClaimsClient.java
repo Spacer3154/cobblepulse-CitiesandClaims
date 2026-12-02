@@ -10,6 +10,8 @@ import fr.cobblepulse.claims.client.render.ClaimWorldRenderer;
 import fr.cobblepulse.claims.client.screen.AdminClaimsHubScreen;
 import fr.cobblepulse.claims.client.screen.AdminPermissionsConfigScreen;
 import fr.cobblepulse.claims.client.screen.BaseScreen;
+import fr.cobblepulse.claims.client.screen.BlockPickerScreen;
+import fr.cobblepulse.claims.client.screen.MineScreen;
 import fr.cobblepulse.claims.client.screen.ClaimInfoScreen;
 import fr.cobblepulse.claims.client.screen.ClaimManagerScreen;
 import fr.cobblepulse.claims.client.screen.ClientOptionsScreen;
@@ -116,6 +118,12 @@ public final class ClaimsClient implements ClientModInitializer {
                     else mc.setScreen(new ClaimManagerScreen(o));
                 }
                 case "info" -> mc.setScreen(new ClaimInfoScreen(o));
+                case "mine" -> {
+                    int id = o.getAsJsonObject("claim").get("id").getAsInt();
+                    if (mc.screen instanceof MineScreen s && s.claimId() == id) s.update(o);
+                    else if (mc.screen instanceof BlockPickerScreen b && b.parent().claimId() == id) b.parent().update(o);
+                    else mc.setScreen(new MineScreen(o));
+                }
                 case "dashboard" -> {
                     if (mc.screen instanceof DashboardScreen s) s.update(o);
                     else mc.setScreen(new DashboardScreen(o));
