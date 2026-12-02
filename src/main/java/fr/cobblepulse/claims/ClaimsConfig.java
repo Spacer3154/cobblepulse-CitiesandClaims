@@ -24,6 +24,7 @@ public final class ClaimsConfig {
     public Permissions permissions = new Permissions();
     public Sync sync = new Sync();
     public Storage storage = new Storage();
+    public Portals portals = new Portals();
 
     public static final class Economy {
         /** Minutes de jeu effectif entre deux paliers. */
@@ -97,6 +98,23 @@ public final class ClaimsConfig {
         public int flush_delay_ms = 2000;
     }
 
+    /**
+     * Portails du Nether (demande du 02/12 : deplacements par les warps). Le portail de l'End n'est pas concerne.
+     * Une destination au-dela de la WorldBorder est toujours refusee, quel que soit ce reglage.
+     */
+    public static final class Portals {
+        /**
+         * true : un cadre d'obsidienne ne s'allume que pour le staff en contournement (/claimadmin bypass), quelle que soit
+         * la source (briquet, boule de feu, distributeur, lave, foudre) ; et les portails existants ne font plus voyager
+         * ni joueurs ni entites, sauf dans une zone admin (voir allow_in_admin_zones) ou pour le staff en contournement.
+         */
+        public boolean block_player_nether_portals = true;
+        /** Les portails situes dans un claim admin (hub, portails poses par le staff) restent utilisables par tous. */
+        public boolean allow_in_admin_zones = true;
+        /** Message affiche dans la barre d'action. */
+        public String message = "Les portails du Nether sont désactivés : utilisez les warps.";
+    }
+
     public static ClaimsConfig get() {
         return instance;
     }
@@ -122,6 +140,8 @@ public final class ClaimsConfig {
         if (c.permissions == null) c.permissions = new Permissions();
         if (c.sync == null) c.sync = new Sync();
         if (c.storage == null) c.storage = new Storage();
+        if (c.portals == null) c.portals = new Portals();
+        if (c.portals.message == null || c.portals.message.isBlank()) c.portals.message = new Portals().message;
         c.economy.interval_minutes = Math.max(1, c.economy.interval_minutes);
         c.economy.blocks_per_interval = Math.max(0, c.economy.blocks_per_interval);
         c.economy.max_accrued_blocks = Math.max(0, c.economy.max_accrued_blocks);

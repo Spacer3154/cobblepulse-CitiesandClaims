@@ -7,6 +7,7 @@ import com.google.gson.JsonParser;
 import com.mojang.authlib.GameProfile;
 import fr.cobblepulse.claims.ClaimsConfig;
 import fr.cobblepulse.claims.CobblePulseClaims;
+import fr.cobblepulse.claims.border.NetherPortals;
 import fr.cobblepulse.claims.border.WorldBorders;
 import fr.cobblepulse.claims.claim.Access;
 import fr.cobblepulse.claims.claim.ClaimManager;
@@ -61,6 +62,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.block.piston.PistonStructureResolver;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -289,6 +291,7 @@ public final class SelfTest {
         step(2, SelfTest::cobblemon);
         step(2, SelfTest::adminZones);
         step(2, SelfTest::borders);
+        step(2, SelfTest::portals);
         step(2, SelfTest::integrations);
         step(2, SelfTest::actions);
         step(2, SelfTest::spatialIndex);
@@ -756,6 +759,81 @@ public final class SelfTest {
         check("repoussement_doux", WorldBorders.inset(WorldBorders.get("minecraft:overworld"), t.getX(), t.getZ()) > 0 && t.getHealth() > 0, "x=" + t.getX());
         // autres dimensions (mods) ajoutees automatiquement
         check("dimensions_enregistrees", WorldBorders.all().size() >= 3, "" + WorldBorders.all().keySet());
+    }
+
+    // ------------------------------------------------------------------ Portails du Nether (02/12)
+
+    /** Cadre d'obsidienne 4 x 5 (interieur 2 x 3) le long de X, bas en Y + 1. */
+    private static void obsidianFrame(int bx, int bz) {
+        for (int x = bx; x <= bx + 3; x++) {
+            for (int y = Y + 1; y <= Y + 5; y++) {
+                boolean edge = x == bx || x == bx + 3 || y == Y + 1 || y == Y + 5;
+                level.setBlock(new BlockPos(x, y, bz), edge ? Blocks.OBSIDIAN.defaultBlockState() : Blocks.AIR.defaultBlockState(), 3);
+            }
+        }
+    }
+
+    /** Vrai briquet utilise par le joueur sur le haut de l'obsidienne du bas. */
+    private static void light(FakePlayer p, int bx, int bz) {
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.FLINT_AND_STEEL));
+        BlockPos base = new BlockPos(bx + 1, Y + 1, bz);
+        BlockHitResult hit = new BlockHitResult(new Vec3(bx + 1.5, Y + 2, bz + 0.5), Direction.UP, base, false);
+        Items.FLINT_AND_STEEL.useOn(new UseOnContext(p, InteractionHand.MAIN_HAND, hit));
+    }
+
+    private static void portals() {
+        ClaimsConfig.Portals cfg = ClaimsConfig.get().portals;
+        check("portails_config_defaut", cfg.block_player_nether_portals && cfg.allow_in_admin_zones, "");
+        int bx = X0 + 120, bz = Z0 + 125;
+        Vec3 alicePos = alice.position(), staffPos = staff.position();
+        platform(bx - 4, bz - 4, bx + 8, bz + 4);
+        for (Claim c : new ArrayList<>(ClaimManager.all()))
+            if (c.dimension.equals("minecraft:overworld") && c.overlaps(bx - 10, bz - 10, bx + 14, bz + 10)) ClaimManager.delete(c);
+        obsidianFrame(bx, bz);
+        BlockPos inside = new BlockPos(bx + 1, Y + 2, bz);
+        // joueur : briquet, cadre reste eteint
+        light(alice, bx, bz);
+        check("portail_joueur_non_allume", !level.getBlockState(inside).is(Blocks.NETHER_PORTAL), level.getBlockState(inside).toString());
+        level.setBlock(inside, Blocks.AIR.defaultBlockState(), 3);
+        // feu sans joueur (distributeur, lave, foudre)
+        level.setBlock(inside, Blocks.FIRE.defaultBlockState(), 3);
+        check("portail_feu_sans_joueur_non_allume", !level.getBlockState(inside).is(Blocks.NETHER_PORTAL), level.getBlockState(inside).toString());
+        level.setBlock(inside, Blocks.AIR.defaultBlockState(), 3);
+        // staff en contournement : allume
+        light(staff, bx, bz);
+        check("portail_staff_allume", level.getBlockState(inside).is(Blocks.NETHER_PORTAL), level.getBlockState(inside).toString());
+        // passage par le vrai bloc (mixin) : refuse au joueur hors zone admin, sans generer de portail de sortie
+        NetherPortalBlock npb = (NetherPortalBlock) Blocks.NETHER_PORTAL;
+        alice.setPos(bx + 1.5, Y + 2, bz + 0.5);
+        check("portail_passage_refuse_joueur", npb.getPortalDestination(level, alice, inside) == null, "");
+        Pig pig = EntityType.PIG.create(level);
+        if (pig != null) {
+            pig.setPos(bx + 1.5, Y + 2, bz + 0.5);
+            check("portail_passage_refuse_entite", !NetherPortals.allowTravel(level, pig, inside), "");
+        }
+        staff.setPos(bx + 1.5, Y + 2, bz + 0.5);
+        check("portail_passage_staff", NetherPortals.allowTravel(level, staff, inside), "");
+        // portail du staff dans une zone admin : utilisable par tous
+        ClaimManager.Result r = ClaimManager.create(staff, "minecraft:overworld", bx - 3, bz - 3, bx + 6, bz + 3, true);
+        check("portail_zone_admin", r.ok() && NetherPortals.allowTravel(level, alice, inside), r.message());
+        cfg.allow_in_admin_zones = false;
+        check("portail_zone_admin_desactivable", !NetherPortals.allowTravel(level, alice, inside), "");
+        cfg.allow_in_admin_zones = true;
+        // destination au-dela de la bordure de l'Overworld (rayon 10000) depuis le Nether, meme portails autorises
+        ServerLevel nether = server.getLevel(Level.NETHER);
+        if (nether != null) {
+            cfg.block_player_nether_portals = false;
+            alice.setPos(1300.5, 70, 0.5);
+            boolean out = NetherPortals.allowTravel(nether, alice, BlockPos.containing(1300, 70, 0));
+            alice.setPos(1000.5, 70, 0.5);
+            boolean in = NetherPortals.allowTravel(nether, alice, BlockPos.containing(1000, 70, 0));
+            cfg.block_player_nether_portals = true;
+            check("portail_destination_hors_bordure", !out && in, "x10400=" + out + " x8000=" + in);
+        } else check("portail_destination_hors_bordure", false, "Nether absent");
+        if (r.ok()) ClaimManager.delete(r.claim());
+        for (int x = bx; x <= bx + 3; x++) for (int y = Y + 1; y <= Y + 5; y++) level.setBlock(new BlockPos(x, y, bz), Blocks.AIR.defaultBlockState(), 2);
+        alice.setPos(alicePos.x, alicePos.y, alicePos.z);
+        staff.setPos(staffPos.x, staffPos.y, staffPos.z);
     }
 
     // ------------------------------------------------------------------ Clans, vues, actions

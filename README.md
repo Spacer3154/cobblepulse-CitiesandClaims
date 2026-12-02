@@ -57,6 +57,13 @@ Les 83 permissions du cahier des charges (catégories A à F) plus **`cobblemon.
 ## WorldBorders par dimension
 `config/cobblepulse/claims/worldborders.json` : centre, cercle (rayon) ou rectangle (largeur X, longueur Z) pour chaque dimension, mods compris. Par défaut : Overworld cercle de 10 000, Nether rectangle 4 000 × 4 000, End cercle de 5 000 centré en (100, −50). Pas de claim au-delà, repoussement doux des joueurs, montures et Pokémon, téléportations hors limite annulées, grief bloqué aux abords (`edge_buffer`, 2 blocs).
 
+## Portails du Nether (02/12)
+`config.json` → `portals` : déplacements par les warps plutôt que par les portails des joueurs.
+- `block_player_nether_portals` (true) : un cadre d'obsidienne ne s'allume que pour le staff en contournement (`/claimadmin bypass on`), quelle que soit la source (briquet, boule de feu, distributeur, lave, foudre). Les portails existants ne font plus voyager les joueurs ni les entités, sauf le staff en contournement.
+- `allow_in_admin_zones` (true) : un portail situé dans un claim admin (hub, portail posé par le staff) reste utilisable par tous.
+- `message` : texte affiché dans la barre d'action.
+- Toujours actif, même avec `block_player_nether_portals: false` : un portail dont la destination est au-delà de la WorldBorder de l'autre dimension ne fonctionne pas (refusé avant toute génération du portail de sortie). Le portail de l'End n'est pas concerné.
+
 ## Cartes
 JourneyMap (API v2, `PolygonOverlay`), Xaero's Minimap et Xaero's World Map (surlignage au bloc près) : territoires colorés par relation, infobulles au survol (nom, propriétaire, tag de clan), tracé de la WorldBorder. Les connecteurs ne se chargent que si la carte est installée.
 

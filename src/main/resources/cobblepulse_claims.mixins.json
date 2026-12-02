@@ -4,6 +4,7 @@
   "package": "fr.cobblepulse.claims.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BaseFireBlockMixin",
     "BasePressurePlateBlockMixin",
     "BattleRegistryMixin",
     "BlockItemMixin",
@@ -14,6 +15,7 @@
     "ExplosionMixin",
     "FarmBlockMixin",
     "FireBlockMixin",
+    "FireStarterItemMixin",
     "FishingHookMixin",
     "FlowingFluidMixin",
     "GriefBreakDoorMixin",
@@ -34,6 +36,7 @@
     "LivingEntityMixin",
     "MinecraftServerMixin",
     "NaturalSpawnerMixin",
+    "NetherPortalBlockMixin",
     "PastureBlockEntityMixin",
     "PistonStructureResolverMixin",
     "PlayerMixin",
