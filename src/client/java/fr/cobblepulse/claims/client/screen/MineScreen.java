@@ -246,7 +246,7 @@ public class MineScreen extends BaseScreen {
         EditBox wb = box("weight", x1 + 36, listBottom() + 4, 54, selected >= 0 && selected < rows.size() ? fmt(rows.get(selected).weight) : "", "%", 8);
         wb.setVisible(selected >= 0 && !presetsOpen);
         if (presetsOpen) {
-            int ow = 280, oh = 210, ox = px + (pw - ow) / 2, oy = py + (ph - oh) / 2;
+            int ow = 300, oh = 210, ox = px + (pw - ow) / 2, oy = py + (ph - oh) / 2;
             box("presetName", ox + 8, oy + oh - 22, 150, "", "Nom du préréglage", 32);
         }
     }
@@ -276,15 +276,20 @@ public class MineScreen extends BaseScreen {
                 "Un sceau de bedrock l'entoure : fond en Y bas − 1 et murs sur le pourtour du claim. Rien ne se creuse plus bas.",
                 "Tout ce qui se trouve dans ce volume est remplacé. Régénération chaque jour (heure réglable)."};
         int ly = y + 6;
+        boolean first = true;
         for (String l : lines) {
-            g.drawString(font, trim(l, w - 12), x + 6, ly, ly == y + 6 ? UiKit.TEXT : UiKit.MUTED, false);
-            ly += 12;
+            for (var part : font.split(net.minecraft.network.chat.Component.literal(l), w - 12)) {
+                if (ly > y + 58) break;
+                g.drawString(font, part, x + 6, ly, first ? UiKit.TEXT : UiKit.MUTED, false);
+                ly += 10;
+            }
+            first = false;
         }
         g.drawString(font, "Profondeur", x + 6, y + 70, UiKit.GOLD, false);
         g.drawString(font, "Y bas", x + 6, y + 86, UiKit.TEXT, false);
         g.drawString(font, "Y haut", x + 120, y + 86, UiKit.TEXT, false);
-        g.drawString(font, "Monde : Y " + (data.get("minBuild").getAsInt() + 1) + " à " + (data.get("maxBuild").getAsInt() - 1)
-                + " · proposé : 40 blocs sous vos pieds", x + 230, y + 86, UiKit.DIM, false);
+        g.drawString(font, trim("Monde : Y " + (data.get("minBuild").getAsInt() + 1) + " à " + (data.get("maxBuild").getAsInt() - 1)
+                + " · proposé : 40 blocs sous vos pieds", w - 240), x + 230, y + 86, UiKit.DIM, false);
         Integer lo = intBox("ymin"), hi = intBox("ymax");
         if (lo != null && hi != null && hi >= lo) {
             long vol = (long) (claim().get("maxX").getAsInt() - claim().get("minX").getAsInt() + 1) * (claim().get("maxZ").getAsInt() - claim().get("minZ").getAsInt() + 1) * (hi - lo + 2);
@@ -346,19 +351,21 @@ public class MineScreen extends BaseScreen {
         }, "Le territoire reste, les blocs aussi ; plus de régénération");
     }
 
+    private long lastPoll;
+
     private void renderComposition(GuiGraphics g, int mx, int my, int x, int y, int w, int h) {
         UiKit.panel(g, x, y, w, h, UiKit.CARD, UiKit.BORDER);
         double t = total();
-        g.drawString(font, "Mélange", x + 6, y + 4, UiKit.GOLD, false);
         boolean hundred = Math.abs(t - 100) < 0.005;
-        g.drawString(font, "Total " + fmt(t) + " %" + (dirty ? " · non enregistré" : ""), x + 52, y + 4, hundred ? (dirty ? UiKit.WARN : UiKit.OK) : UiKit.WARN, false);
-        int bx = x + w - 6;
-        bx -= autoButton(g, bx - font.width("Préréglages…") - 12, y + 1, "Préréglages…", UiKit.VIOLET, true, () -> {
+        g.drawString(font, "Mélange", x + 6, y + 4, UiKit.GOLD, false);
+        int bw = font.width("Préréglages…") + 12;
+        button(g, x + w - 6 - bw, y + 1, bw, 14, "Préréglages…", UiKit.VIOLET, true, () -> {
             saveDrafts();
             presetsOpen = true;
             rebuildWidgets();
-        }, null) + 4;
-        autoButton(g, bx - font.width("+ Ajouter un bloc") - 12, y + 1, "+ Ajouter un bloc", UiKit.OK, true, () -> {
+        }, null);
+        int aw = font.width("+ Ajouter un bloc") + 12;
+        button(g, x + w - 10 - bw - aw, y + 1, aw, 14, "+ Ajouter un bloc", UiKit.OK, true, () -> {
             saveDrafts();
             minecraft.setScreen(new BlockPickerScreen(this));
         }, "Tous les blocs du jeu, vanilla et mods");
@@ -375,18 +382,21 @@ public class MineScreen extends BaseScreen {
             g.fill(x + 2, ry, x + w - 6, ry + rowH - 2, sel ? UiKit.CARD_ON : hov ? UiKit.CARD_HOVER : UiKit.PANEL);
             if (!presetsOpen) g.renderItem(icon(r.block), x + 4, ry + 1);
             boolean known = blockOf(r.block) != null;
-            g.drawString(font, trim(blockName(r.block), w - 150), x + 24, ry + 2, known ? UiKit.TEXT : UiKit.ERROR, false);
-            g.drawString(font, trim(r.block, w - 150), x + 24, ry + 10, UiKit.DIM, false);
             String pc = fmt(r.weight) + " %";
-            double share = t > 0 ? r.weight * 100 / t : 0;
-            g.drawString(font, pc, x + w - 92 - font.width(pc), ry + 2, UiKit.GOLD, false);
-            if (!hundred) g.drawString(font, "→ " + fmt(Math.round(share * 100) / 100.0) + " %", x + w - 92 - font.width("→ " + fmt(Math.round(share * 100) / 100.0) + " %"), ry + 10, UiKit.DIM, false);
+            double share = t > 0 ? Math.round(r.weight * 100 / t * 100) / 100.0 : 0;
+            String sh = hundred ? "" : "→ " + fmt(share) + " %";
+            int right = x + w - 62;
+            int textW = right - (x + 24) - Math.max(font.width(pc), font.width(sh)) - 6;
+            g.drawString(font, trim(blockName(r.block), textW), x + 24, ry + 2, known ? UiKit.TEXT : UiKit.ERROR, false);
+            g.drawString(font, trim(r.block, textW), x + 24, ry + 10, UiKit.DIM, false);
+            g.drawString(font, pc, right - font.width(pc), ry + 2, UiKit.GOLD, false);
+            if (!sh.isEmpty()) g.drawString(font, sh, right - font.width(sh), ry + 10, UiKit.DIM, false);
             int fi = i;
             if (ry >= listY && ry + rowH <= listY + listH + 2) {
-                hit(x + 2, ry, w - 90, rowH - 2, () -> select(fi), null, null);
-                button(g, x + w - 86, ry + 2, 16, 14, "−", UiKit.MUTED, true, () -> step(fi, -1), "−1 % (Maj : −0,1)");
-                button(g, x + w - 68, ry + 2, 16, 14, "+", UiKit.MUTED, true, () -> step(fi, 1), "+1 % (Maj : +0,1)");
-                button(g, x + w - 48, ry + 2, 38, 14, "Retirer", UiKit.ERROR, true, () -> removeRow(fi), null);
+                hit(x + 2, ry, right - x - 2, rowH - 2, () -> select(fi), null, null);
+                button(g, x + w - 58, ry + 2, 15, 14, "−", UiKit.MUTED, true, () -> step(fi, -1), "−1 % (Maj : −0,1)");
+                button(g, x + w - 41, ry + 2, 15, 14, "+", UiKit.MUTED, true, () -> step(fi, 1), "+1 % (Maj : +0,1)");
+                button(g, x + w - 24, ry + 2, 15, 14, "✕", UiKit.ERROR, true, () -> removeRow(fi), "Retirer du mélange");
             }
         }
         g.disableScissor();
@@ -395,11 +405,18 @@ public class MineScreen extends BaseScreen {
         int ey = listBottom() + 4;
         if (selected >= 0 && selected < rows.size()) {
             g.drawString(font, "Taux", x + 6, ey + 3, UiKit.TEXT, false);
-            button(g, x + 94, ey, 36, 14, "OK", UiKit.OK, true, this::applyWeight, "Entrée valide aussi");
-        } else g.drawString(font, "Cliquez une ligne pour saisir son taux.", x + 6, ey + 3, UiKit.DIM, false);
-        button(g, x + w - 184, ey, 86, 14, "Ramener à 100 %", UiKit.ACCENT, !rows.isEmpty() && !hundred, this::normalize, "Taux recalculés en proportion");
-        button(g, x + w - 94, ey, 88, 14, "Enregistrer", UiKit.OK, dirty && !rows.isEmpty(), this::saveComposition, "Appliqué à la prochaine régénération");
-        g.drawString(font, "Taux en % : s'ils ne font pas 100, ils sont appliqués en proportion.", x + 6, ey + 20, UiKit.DIM, false);
+            button(g, x + 94, ey, 24, 14, "OK", UiKit.OK, true, this::applyWeight, "Entrée valide aussi");
+        } else g.drawString(font, trim("Cliquez une ligne pour son taux.", w - 150), x + 6, ey + 3, UiKit.DIM, false);
+        int sw = font.width("Enregistrer") + 12, nw = font.width("→ 100 %") + 12;
+        button(g, x + w - 6 - sw, ey, sw, 14, "Enregistrer", UiKit.OK, dirty && !rows.isEmpty(), this::saveComposition, "Appliqué à la prochaine régénération");
+        button(g, x + w - 10 - sw - nw, ey, nw, 14, "→ 100 %", UiKit.ACCENT, !rows.isEmpty() && !hundred, this::normalize, "Ramener le total à 100 % (taux recalculés en proportion)");
+        String tot = "Total " + fmt(t) + " %" + (hundred ? "" : " (appliqué en proportion)") + (dirty ? " · non enregistré" : "");
+        g.drawString(font, trim(tot, w - 12), x + 6, ey + 20, hundred && !dirty ? UiKit.OK : UiKit.WARN, false);
+        // rafraichissement pendant une regeneration
+        if (isMine() && mine().get("running").getAsBoolean() && System.currentTimeMillis() - lastPoll > 1000) {
+            lastPoll = System.currentTimeMillis();
+            send("mine_open", args("id", claimId()));
+        }
     }
 
     private void step(int i, int dir) {
@@ -428,7 +445,7 @@ public class MineScreen extends BaseScreen {
     protected void renderOverlay(GuiGraphics g, int mx, int my, float pt) {
         if (!presetsOpen || !isMine()) return;
         beginModal();
-        int ow = 280, oh = 210, ox = px + (pw - ow) / 2, oy = py + (ph - oh) / 2;
+        int ow = 300, oh = 210, ox = px + (pw - ow) / 2, oy = py + (ph - oh) / 2;
         g.fill(0, 0, width, height, 0x66000000);
         UiKit.panel(g, ox, oy, ow, oh, 0xF8161C26, UiKit.ACCENT);
         g.drawString(font, "Préréglages de mélange", ox + 8, oy + 6, UiKit.GOLD, false);
@@ -445,21 +462,23 @@ public class MineScreen extends BaseScreen {
             String name = p.get("name").getAsString();
             int ry = listY + i * rowH - s;
             g.fill(ox + 4, ry, ox + ow - 8, ry + rowH - 2, UiKit.CARD);
-            g.drawString(font, trim(name, ow - 150), ox + 8, ry + 4, UiKit.TEXT, false);
-            g.drawString(font, p.get("size").getAsInt() + " blocs", ox + ow - 140, ry + 4, UiKit.DIM, false);
+            int aw = font.width("Appliquer") + 10, dw = font.width("Suppr.") + 10;
+            String size = p.get("size").getAsInt() + " blocs";
+            g.drawString(font, trim(name, ow - 30 - aw - dw - font.width(size)), ox + 8, ry + 4, UiKit.TEXT, false);
+            g.drawString(font, size, ox + ow - 16 - aw - dw - font.width(size), ry + 4, UiKit.DIM, false);
             if (ry >= listY && ry + rowH <= listY + listH + 2) {
-                button(g, ox + ow - 96, ry + 1, 50, 14, "Appliquer", UiKit.OK, true, () -> {
+                button(g, ox + ow - 12 - aw - dw, ry + 1, aw, 14, "Appliquer", UiKit.OK, true, () -> {
                     dirty = false;
                     presetsOpen = false;
                     send("mine_preset_apply", args("id", claimId(), "name", name));
                 }, "Remplace le mélange de cette mine");
-                button(g, ox + ow - 44, ry + 1, 34, 14, armedLabel("p:" + name, "Suppr."), UiKit.ERROR, true, () -> {
+                button(g, ox + ow - 10 - dw, ry + 1, dw, 14, armedLabel("p:" + name, "Suppr."), UiKit.ERROR, true, () -> {
                     if (confirm("p:" + name)) send("mine_preset_delete", args("id", claimId(), "name", name));
                 }, null);
             }
         }
         g.disableScissor();
-        button(g, ox + 164, oy + oh - 22, ow - 172, 14, "Enregistrer le mélange", UiKit.ACCENT, true,
+        button(g, ox + 164, oy + oh - 22, ow - 172, 14, "Enregistrer", UiKit.ACCENT, true,
                 () -> send("mine_preset_save", args("id", claimId(), "name", boxValue("presetName"))), "Le mélange enregistré de cette mine (pas les modifications en cours)");
     }
 
