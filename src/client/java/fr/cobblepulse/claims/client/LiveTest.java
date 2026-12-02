@@ -516,6 +516,17 @@ final class LiveTest {
         step(mc -> {
             check("onglet_minage", mc.screen instanceof ClaimManagerScreen s && "mine".equals(s.currentTab()) && s.claimId() == subId, String.valueOf(mc.screen));
             shot(mc, "live_29_onglet_minage");
+            mc.setScreen(null);
+            cmd(mc, "tp @s " + (X + 4) + " " + (Y - 6) + " " + (Z + 4) + " 0 30");
+        });
+        step(mc -> {
+            JsonObject a = new JsonObject();
+            a.addProperty("id", subId);
+            ClaimsClient.action("mine_regen", a);
+        });
+        step(mc -> {
+            check("mine_joueur_evacue", Math.abs(mc.player.getY() - (Y + 1)) < 0.01 && Math.abs(mc.player.getX() - (X + 4.5)) < 0.01, mc.player.position().toString());
+            mc.setScreen(null);
             JsonObject a = new JsonObject();
             a.addProperty("id", subId);
             ClaimsClient.action("mine_remove", a);

@@ -868,7 +868,8 @@ public final class SelfTest {
         fr.cobblepulse.claims.mine.MineOps.Res ok = fr.cobblepulse.claims.mine.MineOps.create(staff, mineClaim, MY0, MY1);
         check("mine_creee", ok.ok() && fr.cobblepulse.claims.mine.Mines.of(mineClaim) != null && fr.cobblepulse.claims.mine.MineRegen.running(mineClaim.id), ok.message());
         check("mine_objets_nettoyes", junk.isRemoved(), "");
-        check("mine_joueur_evacue", Math.abs(alice.getY() - (MY1 + 1)) < 0.01 && Math.abs(alice.getX() - (MX + 9.5)) < 0.01, alice.position().toString());
+        double[] exit = fr.cobblepulse.claims.mine.MineRegen.exit(mineClaim, fr.cobblepulse.claims.mine.Mines.of(mineClaim));
+        check("mine_sortie_par_defaut", exit[0] == MX + 9.5 && exit[1] == MY1 + 1 && exit[2] == MZ + 9.5, exit[0] + " " + exit[1] + " " + exit[2]);
     }
 
     private static void minesFilled() {
