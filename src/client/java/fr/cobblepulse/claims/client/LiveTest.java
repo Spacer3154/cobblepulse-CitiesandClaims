@@ -482,7 +482,7 @@ final class LiveTest {
                 s.testNormalize();
                 double sum = 0;
                 for (MineScreen.Row r : s.rows()) sum += r.weight;
-                check("ramener_a_100", Math.abs(sum - 100) < 0.2, String.valueOf(sum));
+                check("ramener_a_100", Math.abs(sum - 100) < 1e-6, String.valueOf(sum));
                 shot(mc, "live_27_melange_modifie");
                 s.saveComposition();
             }

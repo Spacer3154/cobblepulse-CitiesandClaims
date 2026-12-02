@@ -206,7 +206,15 @@ public class MineScreen extends BaseScreen {
     private void normalize() {
         double t = total();
         if (t <= 0) return;
-        for (Row r : rows) r.weight = Math.round(r.weight * 100 / t * 100) / 100.0;
+        Row big = rows.get(0);
+        double sum = 0;
+        for (Row r : rows) {
+            r.weight = Math.round(r.weight * 100 / t * 100) / 100.0;
+            sum += r.weight;
+            if (r.weight > big.weight) big = r;
+        }
+        // l'arrondi est reporte sur le plus gros taux : total exactement 100
+        big.weight = Math.round((big.weight + 100 - sum) * 100) / 100.0;
         dirty = true;
         if (selected >= 0) drafts.put("weight", fmt(rows.get(selected).weight));
         rebuildWidgets();
