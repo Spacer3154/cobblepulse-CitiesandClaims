@@ -1,0 +1,295 @@
+{
+  "timezone": "Europe/Paris",
+  "default_regen_time": "05:00",
+  "blocks_per_tick": 4096,
+  "max_volume": 4000000,
+  "warnings_seconds": [
+    600,
+    60,
+    10
+  ],
+  "announce_to_all": true,
+  "restore_terrain_on_delete": true,
+  "allowed_place": [
+    "minecraft:torch",
+    "minecraft:soul_torch",
+    "minecraft:redstone_torch",
+    "minecraft:ladder",
+    "minecraft:scaffolding",
+    "minecraft:lantern",
+    "minecraft:soul_lantern"
+  ],
+  "default_composition": [
+    {
+      "block": "minecraft:stone",
+      "weight": 49.5
+    },
+    {
+      "block": "minecraft:deepslate",
+      "weight": 14.0
+    },
+    {
+      "block": "minecraft:andesite",
+      "weight": 6.0
+    },
+    {
+      "block": "minecraft:diorite",
+      "weight": 5.0
+    },
+    {
+      "block": "minecraft:granite",
+      "weight": 5.0
+    },
+    {
+      "block": "minecraft:tuff",
+      "weight": 4.0
+    },
+    {
+      "block": "minecraft:gravel",
+      "weight": 2.0
+    },
+    {
+      "block": "minecraft:coal_ore",
+      "weight": 5.0
+    },
+    {
+      "block": "minecraft:iron_ore",
+      "weight": 3.5
+    },
+    {
+      "block": "minecraft:copper_ore",
+      "weight": 3.0
+    },
+    {
+      "block": "minecraft:gold_ore",
+      "weight": 1.0
+    },
+    {
+      "block": "minecraft:redstone_ore",
+      "weight": 1.0
+    },
+    {
+      "block": "minecraft:lapis_ore",
+      "weight": 0.6
+    },
+    {
+      "block": "minecraft:diamond_ore",
+      "weight": 0.3
+    },
+    {
+      "block": "minecraft:emerald_ore",
+      "weight": 0.1
+    }
+  ],
+  "presets": {
+    "Mine classique": [
+      {
+        "block": "minecraft:stone",
+        "weight": 49.5
+      },
+      {
+        "block": "minecraft:deepslate",
+        "weight": 14.0
+      },
+      {
+        "block": "minecraft:andesite",
+        "weight": 6.0
+      },
+      {
+        "block": "minecraft:diorite",
+        "weight": 5.0
+      },
+      {
+        "block": "minecraft:granite",
+        "weight": 5.0
+      },
+      {
+        "block": "minecraft:tuff",
+        "weight": 4.0
+      },
+      {
+        "block": "minecraft:gravel",
+        "weight": 2.0
+      },
+      {
+        "block": "minecraft:coal_ore",
+        "weight": 5.0
+      },
+      {
+        "block": "minecraft:iron_ore",
+        "weight": 3.5
+      },
+      {
+        "block": "minecraft:copper_ore",
+        "weight": 3.0
+      },
+      {
+        "block": "minecraft:gold_ore",
+        "weight": 1.0
+      },
+      {
+        "block": "minecraft:redstone_ore",
+        "weight": 1.0
+      },
+      {
+        "block": "minecraft:lapis_ore",
+        "weight": 0.6
+      },
+      {
+        "block": "minecraft:diamond_ore",
+        "weight": 0.3
+      },
+      {
+        "block": "minecraft:emerald_ore",
+        "weight": 0.1
+      }
+    ],
+    "Mine riche": [
+      {
+        "block": "minecraft:stone",
+        "weight": 45.0
+      },
+      {
+        "block": "minecraft:deepslate",
+        "weight": 12.0
+      },
+      {
+        "block": "minecraft:andesite",
+        "weight": 5.0
+      },
+      {
+        "block": "minecraft:tuff",
+        "weight": 4.0
+      },
+      {
+        "block": "minecraft:coal_ore",
+        "weight": 9.0
+      },
+      {
+        "block": "minecraft:iron_ore",
+        "weight": 8.0
+      },
+      {
+        "block": "minecraft:copper_ore",
+        "weight": 5.0
+      },
+      {
+        "block": "minecraft:gold_ore",
+        "weight": 4.0
+      },
+      {
+        "block": "minecraft:redstone_ore",
+        "weight": 3.0
+      },
+      {
+        "block": "minecraft:lapis_ore",
+        "weight": 2.5
+      },
+      {
+        "block": "minecraft:diamond_ore",
+        "weight": 1.5
+      },
+      {
+        "block": "minecraft:emerald_ore",
+        "weight": 1.0
+      }
+    ],
+    "Mine des abîmes": [
+      {
+        "block": "minecraft:deepslate",
+        "weight": 60.0
+      },
+      {
+        "block": "minecraft:tuff",
+        "weight": 12.0
+      },
+      {
+        "block": "minecraft:cobbled_deepslate",
+        "weight": 6.0
+      },
+      {
+        "block": "minecraft:deepslate_coal_ore",
+        "weight": 4.0
+      },
+      {
+        "block": "minecraft:deepslate_iron_ore",
+        "weight": 6.0
+      },
+      {
+        "block": "minecraft:deepslate_copper_ore",
+        "weight": 3.0
+      },
+      {
+        "block": "minecraft:deepslate_gold_ore",
+        "weight": 3.0
+      },
+      {
+        "block": "minecraft:deepslate_redstone_ore",
+        "weight": 3.0
+      },
+      {
+        "block": "minecraft:deepslate_lapis_ore",
+        "weight": 1.6
+      },
+      {
+        "block": "minecraft:deepslate_diamond_ore",
+        "weight": 1.0
+      },
+      {
+        "block": "minecraft:deepslate_emerald_ore",
+        "weight": 0.4
+      }
+    ],
+    "Pierres d'évolution": [
+      {
+        "block": "minecraft:stone",
+        "weight": 70.0
+      },
+      {
+        "block": "minecraft:deepslate",
+        "weight": 15.0
+      },
+      {
+        "block": "cobblemon:fire_stone_ore",
+        "weight": 1.5
+      },
+      {
+        "block": "cobblemon:water_stone_ore",
+        "weight": 1.5
+      },
+      {
+        "block": "cobblemon:thunder_stone_ore",
+        "weight": 1.5
+      },
+      {
+        "block": "cobblemon:leaf_stone_ore",
+        "weight": 1.5
+      },
+      {
+        "block": "cobblemon:moon_stone_ore",
+        "weight": 1.5
+      },
+      {
+        "block": "cobblemon:sun_stone_ore",
+        "weight": 1.5
+      },
+      {
+        "block": "cobblemon:shiny_stone_ore",
+        "weight": 1.0
+      },
+      {
+        "block": "cobblemon:dusk_stone_ore",
+        "weight": 1.0
+      },
+      {
+        "block": "cobblemon:dawn_stone_ore",
+        "weight": 1.0
+      },
+      {
+        "block": "cobblemon:ice_stone_ore",
+        "weight": 1.5
+      }
+    ]
+  },
+  "mines": {}
+}

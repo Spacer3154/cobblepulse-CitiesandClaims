@@ -1,0 +1,20 @@
+mod fabric-api 0.116.18+1.21.1
+mod fabric-language-kotlin 1.14.4+kotlin.2.5.0
+mod luckperms v5.4.140-fabric
+mod cobblemon 1.8.4F
+mod cobblepulse-clans.jar (ci-output)
+mod cobblepulse-ranch.jar (ci-output)
+mod claims build/libs/cobblepulse-citiesandclaims-1.5.0.jar
+===== run 1 =====
+server ready: True
+> claimadmin selftest
+waiting for: SELFTEST DONE -> True
+> claimadmin reload
+[1] [09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] SELFTEST SUMMARY (phase 1): 224 pass, 0 fail
+exit code 0
+===== run 2 =====
+server ready: True
+> claimadmin selftest
+waiting for: SELFTEST DONE -> True
+[2] [09:37:06] [Server thread/INFO]: [CobblePulse-Claims][selftest] SELFTEST SUMMARY (phase 2): 17 pass, 0 fail
+exit code 0

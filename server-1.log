@@ -1,0 +1,527 @@
+Downloading Minecraft server
+Installing Fabric Loader 0.19.5(1.21.1) on the server
+Downloading required files
+Downloading library org.ow2.asm:asm:9.10.1
+Downloading library org.ow2.asm:asm-analysis:9.10.1
+Downloading library org.ow2.asm:asm-commons:9.10.1
+Downloading library org.ow2.asm:asm-tree:9.10.1
+Downloading library org.ow2.asm:asm-util:9.10.1
+Downloading library net.fabricmc:sponge-mixin:0.17.4+mixin.0.8.7
+Downloading library net.fabricmc:intermediary:1.21.1
+Downloading library net.fabricmc:fabric-loader:0.19.5
+Generating server launch JAR
+Unpacking 1.21.1/server-1.21.1.jar (versions:1.21.1) to versions/1.21.1/server-1.21.1.jar
+Unpacking com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar (libraries:com.github.oshi:oshi-core:6.4.10) to libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar
+Unpacking com/google/code/gson/gson/2.10.1/gson-2.10.1.jar (libraries:com.google.code.gson:gson:2.10.1) to libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
+Unpacking com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar (libraries:com.google.guava:failureaccess:1.0.1) to libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar
+Unpacking com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar (libraries:com.google.guava:guava:32.1.2-jre) to libraries/com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar
+Unpacking com/mojang/authlib/6.0.54/authlib-6.0.54.jar (libraries:com.mojang:authlib:6.0.54) to libraries/com/mojang/authlib/6.0.54/authlib-6.0.54.jar
+Unpacking com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar (libraries:com.mojang:brigadier:1.3.10) to libraries/com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar
+Unpacking com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar (libraries:com.mojang:datafixerupper:8.0.16) to libraries/com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar
+Unpacking com/mojang/logging/1.2.7/logging-1.2.7.jar (libraries:com.mojang:logging:1.2.7) to libraries/com/mojang/logging/1.2.7/logging-1.2.7.jar
+Unpacking commons-io/commons-io/2.15.1/commons-io-2.15.1.jar (libraries:commons-io:commons-io:2.15.1) to libraries/commons-io/commons-io/2.15.1/commons-io-2.15.1.jar
+Unpacking io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar (libraries:io.netty:netty-buffer:4.1.97.Final) to libraries/io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar
+Unpacking io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar (libraries:io.netty:netty-codec:4.1.97.Final) to libraries/io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar
+Unpacking io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar (libraries:io.netty:netty-common:4.1.97.Final) to libraries/io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar
+Unpacking io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar (libraries:io.netty:netty-handler:4.1.97.Final) to libraries/io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar
+Unpacking io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar (libraries:io.netty:netty-resolver:4.1.97.Final) to libraries/io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar
+Unpacking io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar (libraries:io.netty:netty-transport:4.1.97.Final) to libraries/io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar
+Unpacking io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar (libraries:io.netty:netty-transport-classes-epoll:4.1.97.Final) to libraries/io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar
+Unpacking io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar (libraries:io.netty:netty-transport-native-epoll:4.1.97.Final:linux-x86_64) to libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar
+Unpacking io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar (libraries:io.netty:netty-transport-native-epoll:4.1.97.Final:linux-aarch_64) to libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar
+Unpacking io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar (libraries:io.netty:netty-transport-native-unix-common:4.1.97.Final) to libraries/io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar
+Unpacking it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar (libraries:it.unimi.dsi:fastutil:8.5.12) to libraries/it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar
+Unpacking net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar (libraries:net.java.dev.jna:jna:5.14.0) to libraries/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar
+Unpacking net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar (libraries:net.java.dev.jna:jna-platform:5.14.0) to libraries/net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar
+Unpacking net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar (libraries:net.sf.jopt-simple:jopt-simple:5.0.4) to libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar
+Unpacking org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar (libraries:org.apache.commons:commons-lang3:3.14.0) to libraries/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar
+Unpacking org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-api:2.22.1) to libraries/org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar
+Unpacking org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-core:2.22.1) to libraries/org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar
+Unpacking org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-slf4j2-impl:2.22.1) to libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar
+Unpacking org/joml/joml/1.10.5/joml-1.10.5.jar (libraries:org.joml:joml:1.10.5) to libraries/org/joml/joml/1.10.5/joml-1.10.5.jar
+Unpacking org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar (libraries:org.lz4:lz4-java:1.8.0) to libraries/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar
+Unpacking org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar (libraries:org.slf4j:slf4j-api:2.0.9) to libraries/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar
+Starting net.fabricmc.loader.impl.game.minecraft.BundlerClassPathCapture
+[09:35:51] [main/INFO]: Loading Minecraft 1.21.1 with Fabric Loader 0.19.5
+[09:35:51] [main/INFO]: Fabric is preparing JARs on first launch, this may take a few seconds...
+[09:35:51] [main/WARN]: Warnings were found!
+ - Mod 'CobblePulse' (cobblepulse) 1.0.0 recommends any version of placeholder-api, which is missing!
+	 - You should install any version of placeholder-api for the optimal experience.
+ - Mod 'CobblePulse Ranch' (cobblepulse_ranch) 1.0.0 recommends any version of cobblepulse_utils, which is missing!
+	 - You should install any version of cobblepulse_utils for the optimal experience.
+[09:35:51] [main/INFO]: Loading 73 mods:
+	- cobblemon 1.8.4+1.21.1
+	   |-- com_ibm_icu_icu4j 71.1
+	   |-- org_graalvm_js_js 22.3.0
+	   |-- org_graalvm_regex_regex 22.3.0
+	   |-- org_graalvm_sdk_graal-sdk 22.3.0
+	   |-- org_graalvm_truffle_truffle-api 22.3.0
+	   |-- org_mongodb_mongodb-driver-core 4.10.2
+	   \-- org_mongodb_mongodb-driver-sync 4.10.2
+	- cobblepulse 1.0.0
+	   |-- com_electronwill_night-config_core 3.6.7
+	   |-- com_electronwill_night-config_toml 3.6.7
+	   |-- com_mysql_mysql-connector-j 8.4.0
+	   \-- com_zaxxer_hikaricp 5.1.0
+	- cobblepulse_claims 1.5.0
+	- cobblepulse_ranch 1.0.0
+	- fabric-api 0.116.18+1.21.1
+	   |-- fabric-api-base 0.4.42+6573ed8c19
+	   |-- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	   |-- fabric-biome-api-v1 13.0.31+d527f9fd19
+	   |-- fabric-block-api-v1 1.1.0+0bc3503219
+	   |-- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	   |-- fabric-command-api-v1 1.2.49+f71b366f19
+	   |-- fabric-command-api-v2 2.2.28+6ced4dd919
+	   |-- fabric-commands-v0 0.2.66+df3654b319
+	   |-- fabric-content-registries-v0 8.0.19+b559734419
+	   |-- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	   |-- fabric-convention-tags-v2 2.12.0+c3656daa19
+	   |-- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	   |-- fabric-data-attachment-api-v1 1.4.7+5b36e0f719
+	   |-- fabric-data-generation-api-v1 20.3.1+7439032a19
+	   |-- fabric-dimensions-v1 4.0.1+65213ef819
+	   |-- fabric-entity-events-v1 1.8.0+2b27e0a419
+	   |-- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	   |-- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	   |-- fabric-item-api-v1 11.3.0+467044f319
+	   |-- fabric-item-group-api-v1 4.1.7+def88e3a19
+	   |-- fabric-lifecycle-events-v1 2.6.0+0865547519
+	   |-- fabric-loot-api-v2 3.0.15+3f89f5a519
+	   |-- fabric-loot-api-v3 1.0.3+3f89f5a519
+	   |-- fabric-message-api-v1 6.0.14+8aaf3aca19
+	   |-- fabric-networking-api-v1 4.3.1+d30f6a7919
+	   |-- fabric-object-builder-api-v1 15.2.1+40875a9319
+	   |-- fabric-particles-v1 4.0.2+6573ed8c19
+	   |-- fabric-recipe-api-v1 5.0.16+2475392c19
+	   |-- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	   |-- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	   |-- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	   |-- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	   |-- fabric-resource-loader-v0 1.3.1+5b5275af19
+	   |-- fabric-screen-handler-api-v1 1.3.91+b559734419
+	   |-- fabric-tag-api-v1 1.3.0+1eb36c0719
+	   |-- fabric-transfer-api-v1 5.4.5+9eaf054019
+	   \-- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabric-language-kotlin 1.14.4+kotlin.2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-reflect 2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-stdlib 2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-stdlib-jdk7 2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-stdlib-jdk8 2.5.0
+	   |-- org_jetbrains_kotlinx_atomicfu-jvm 0.33.0
+	   |-- org_jetbrains_kotlinx_kotlinx-coroutines-core-jvm 1.11.0
+	   |-- org_jetbrains_kotlinx_kotlinx-coroutines-jdk8 1.11.0
+	   |-- org_jetbrains_kotlinx_kotlinx-datetime-jvm 0.8.0
+	   |-- org_jetbrains_kotlinx_kotlinx-io-bytestring-jvm 0.9.3
+	   |-- org_jetbrains_kotlinx_kotlinx-io-core-jvm 0.9.3
+	   |-- org_jetbrains_kotlinx_kotlinx-serialization-cbor-jvm 1.13.0
+	   |-- org_jetbrains_kotlinx_kotlinx-serialization-core-jvm 1.13.0
+	   \-- org_jetbrains_kotlinx_kotlinx-serialization-json-jvm 1.13.0
+	- fabricloader 0.19.5
+	   \-- mixinextras 0.5.5
+	- java 21
+	- luckperms 5.4.140
+	   \-- fabric-permissions-api-v0 0.3.1
+	- minecraft 1.21.1
+[09:35:51] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/work/cobblepulse-CitiesandClaims/cobblepulse-CitiesandClaims/run-server/libraries/net/fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[09:35:52] [main/WARN]: Error loading class: juuxel/adorn/block/variant/BlockVariantSets (java.lang.ClassNotFoundException: juuxel/adorn/block/variant/BlockVariantSets)
+[09:35:52] [main/WARN]: @Mixin target juuxel.adorn.block.variant.BlockVariantSets was not found mixins.cobblemon-common.json:invoker.AdornRegisterInvoker from mod cobblemon
+[09:35:52] [main/WARN]: Error loading class: net/minecraft/class_1140 (java.lang.ClassNotFoundException: net/minecraft/class_1140)
+[09:35:52] [main/WARN]: @Mixin target net.minecraft.class_1140 was not found mixins.cobblemon-fabric.json:FabricSoundEngineMixin from mod cobblemon
+[09:35:52] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[09:35:56] [main/INFO]: Booting LaxPermissionValidator, permissions will be checked using Minecrafts permission level system, see https://minecraft.wiki/w/Permission_level
+[09:35:56] [main/INFO]: Launching Cobblemon 1.8.4 
+[09:35:56] [main/INFO]: Booting FabricPermissionValidator, permissions will be checked using fabric-permissions-api, see https://github.com/lucko/fabric-permissions-api
+[09:35:57] [main/ERROR]: No data fixer registered for cobblemon:pokemon
+[09:35:57] [main/ERROR]: No data fixer registered for cobblemon:empty_pokeball
+[09:35:57] [main/ERROR]: No data fixer registered for cobblemon:boat
+[09:35:57] [main/ERROR]: No data fixer registered for cobblemon:chest_boat
+[09:35:57] [main/ERROR]: No data fixer registered for cobblemon:poke_bobber
+[09:35:57] [main/ERROR]: No data fixer registered for cobblemon:generic_bedrock
+[09:35:57] [main/ERROR]: No data fixer registered for cobblemon:npc
+[09:35:57] [main/INFO]: Starting the Best Spawner...
+[09:35:57] [main/INFO]: Loaded 7 spawning condition types.
+[09:35:57] [main/INFO]: Loaded 6 spawnable position types.
+[09:35:57] [main/INFO]: Loaded 4 spawn detail types.
+[09:35:57] [Cobblemon Showdown/INFO]: Starting showdown service...
+[09:35:59] [Cobblemon Showdown/INFO]: Showdown has been started!
+[09:35:59] [main/INFO]: Note: Cobblemon data registries are only loaded once per server instance as Pokémon species are not safe to reload.
+[09:35:59] [main/INFO]: Registered the cobblemon:molang registry
+[09:35:59] [main/INFO]: Registered the cobblemon:species_features registry
+[09:35:59] [main/INFO]: Registered the cobblemon:global_species_features registry
+[09:35:59] [main/INFO]: Registered the cobblemon:species_feature_assignments registry
+[09:35:59] [main/INFO]: Registered the cobblemon:action_effects registry
+[09:35:59] [main/INFO]: Registered the cobblemon:moves registry
+[09:35:59] [main/INFO]: Registered the cobblemon:moveset_builders registry
+[09:35:59] [main/INFO]: Registered the cobblemon:abilities registry
+[09:35:59] [main/INFO]: Registered the cobblemon:behaviours registry
+[09:35:59] [main/INFO]: Registered the cobblemon:marks registry
+[09:35:59] [main/INFO]: Registered the cobblemon:species registry
+[09:35:59] [main/INFO]: Registered the cobblemon:species_additions registry
+[09:35:59] [main/INFO]: Registered the cobblemon:pokeballs registry
+[09:35:59] [main/INFO]: Registered the cobblemon:properties_tab_completion registry
+[09:35:59] [main/INFO]: Registered the cobblemon:party_pools registry
+[09:35:59] [main/INFO]: Registered the cobblemon:party_compositions registry
+[09:35:59] [main/INFO]: Registered the cobblemon:spawn_detail_presets registry
+[09:35:59] [main/INFO]: Registered the cobblemon:spawn_rules registry
+[09:35:59] [main/INFO]: Registered the cobblemon:mechanics registry
+[09:35:59] [main/INFO]: Registered the cobblemon:bag_items registry
+[09:35:59] [main/INFO]: Registered the cobblemon:held_items registry
+[09:35:59] [main/INFO]: Registered the cobblemon:dialogues registry
+[09:35:59] [main/INFO]: Registered the cobblemon:natural_materials registry
+[09:35:59] [main/INFO]: Registered the cobblemon:fossils registry
+[09:35:59] [main/INFO]: Registered the cobblemon:npc_preset registry
+[09:35:59] [main/INFO]: Registered the cobblemon:npc registry
+[09:35:59] [main/INFO]: Registered the cobblemon:dex_entries registry
+[09:35:59] [main/INFO]: Registered the cobblemon:dex_entry_additions registry
+[09:35:59] [main/INFO]: Registered the cobblemon:dexes registry
+[09:35:59] [main/INFO]: Registered the cobblemon:dex_additions registry
+[09:35:59] [main/INFO]: Registered the cobblemon:cosmetic_items registry
+[09:35:59] [main/INFO]: Registered the cobblemon:callbacks registry
+[09:35:59] [main/INFO]: Registered the cobblemon:unlockable_pc_box_wallpapers registry
+[09:35:59] [main/INFO]: Registered the cobblemon:starters registry
+[09:35:59] [main/INFO]: Registered the cobblemon:spawn_pool_world registry
+[09:35:59] [main/INFO]: Registered the cobblemon:pokerods registry
+[09:35:59] [main/INFO]: Registered the cobblemon:berries registry
+[09:35:59] [main/INFO]: Registered the cobblemon:habitat_pools registry
+[09:35:59] [main/INFO]: Registered the cobblemon:seasonings registry
+[09:35:59] [main/INFO]: Registered the cobblemon:pokemon_interactions registry
+[09:35:59] [main/INFO]: Registered the cobblemon:spawn_bait_effects registry
+[09:35:59] [main/INFO]: Registered the cobblemon:ride_settings registry
+[09:35:59] [main/INFO]: Registered the cobblemon:technical_machines registry
+[09:35:59] [main/INFO]: [CobblePulse] Placeholder API absent : tag de clan non expose a ShadowChat
+[09:35:59] [main/INFO]: [CobblePulse] Initialise
+[09:35:59] [main/INFO]: [CobblePulse-Claims] Cités & Territoires initialisé (84 permissions de claim)
+[09:35:59] [main/INFO]: [CobblePulse-Ranch] 1.0.0 initialise
+[09:36:00] [main/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[09:36:01] [main/INFO]: No existing world data, creating new world
+[09:36:02] [Worker-Main-3/INFO]: [CobblePulse-Ranch] /pokegive egg greffe sur Cobblemon ; /pokegiveother egg greffe sur Cobblemon
+[09:36:02] [main/INFO]: Loaded 2082 recipes
+[09:36:02] [main/INFO]: Loaded 2213 advancements
+[09:36:02] [main/INFO]: Loaded 11 server scripts and 1 client scripts
+[09:36:04] [main/INFO]: Loaded 936 moves
+[09:36:04] [main/INFO]: Loaded 314 abilities
+[09:36:04] [main/INFO]: Loaded 49 entity behaviours
+[09:36:04] [main/INFO]: Loaded 168 marks
+[09:36:05] [main/INFO]: Finished additions
+[09:36:05] [cobblemon Datafixer Bootstrap/INFO]: 6 Datafixer optimizations took 35 milliseconds
+[09:36:05] [main/INFO]: Loaded 1025 Pokémon species
+[09:36:05] [main/INFO]: Loaded 0 party compositions.
+[09:36:05] [main/INFO]: Loaded 22 spawn detail presets.
+[09:36:05] [main/INFO]: Starting dummy Showdown battle to force it to pre-load data.
+[09:36:06] [main/INFO]: Imported 266 held item IDs from showdown
+[09:36:06] [main/INFO]: Loaded 15 fossils
+[09:36:06] [main/INFO]: Loaded 8 callbacks and 0 client callbacks
+[09:36:07] [main/INFO]: Loaded 70 berries
+[09:36:07] [main/INFO]: Loaded 167 Pokémon interaction sets
+[09:36:08] [main/INFO]: Applied 985 biome modifications to 64 of 64 new biomes in 12.77 ms
+[09:36:08] [Server thread/INFO]: [CobblePulse-Ranch] 0 pension(s) chargee(s)
+[09:36:08] [Server thread/INFO]: [CobblePulse-Ranch] 9254 traductions (fr_fr) chargees
+[09:36:08] [Server thread/INFO]:         __    
+[09:36:08] [Server thread/INFO]:   |    |__)   LuckPerms v5.4.140
+[09:36:08] [Server thread/INFO]:   |___ |      Running on Fabric - fabric@0.116.18+1.21.1
+[09:36:08] [Server thread/INFO]: 
+[09:36:08] [Server thread/INFO]: Loading configuration...
+[09:36:08] [Server thread/INFO]: Loading storage provider... [H2]
+[09:36:09] [Server thread/INFO]: Loading internal permission managers...
+[09:36:09] [Server thread/INFO]: Performing initial data load...
+[09:36:09] [Server thread/INFO]: Successfully enabled. (took 532ms)
+[09:36:09] [Server thread/INFO]: Starting minecraft server version 1.21.1
+[09:36:09] [Server thread/INFO]: Loading properties
+[09:36:09] [Server thread/INFO]: Default game type: SURVIVAL
+[09:36:09] [Server thread/INFO]: Generating keypair
+[09:36:09] [Server thread/INFO]: Starting Minecraft server on *:25565
+[09:36:09] [Server thread/INFO]: Using epoll channel type
+[09:36:09] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[09:36:09] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[09:36:09] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[09:36:09] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[09:36:09] [Server thread/INFO]: Preparing level "world"
+[09:36:14] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[09:36:14] [Worker-Main-2/INFO]: Preparing spawn area: 2%
+[09:36:14] [Worker-Main-1/INFO]: Preparing spawn area: 2%
+[09:36:15] [Worker-Main-1/INFO]: Preparing spawn area: 2%
+[09:36:15] [Worker-Main-3/INFO]: Preparing spawn area: 18%
+[09:36:16] [Worker-Main-2/INFO]: Preparing spawn area: 18%
+[09:36:16] [Worker-Main-3/INFO]: Preparing spawn area: 51%
+[09:36:17] [Worker-Main-2/INFO]: Preparing spawn area: 51%
+[09:36:17] [Worker-Main-3/INFO]: Preparing spawn area: 51%
+[09:36:18] [Server thread/INFO]: Time elapsed: 3776 ms
+[09:36:18] [Server thread/INFO]: Done (8.512s)! For help, type "help"
+[09:36:18] [Server thread/INFO]: Optimizing spawn pools...
+[09:36:18] [Server thread/INFO]: [CobblePulse] Stockage actif : JSON (./config/cobblepulse/data)
+[09:36:18] [Server thread/INFO]: [CobblePulse] 0 clans charges
+[09:36:18] [Server thread/INFO]: [CobblePulse] Pret en 65 ms
+[09:36:18] [Server thread/INFO]: [CobblePulse-Claims] 0 claims chargés (0 entrées de chunk indexées)
+[09:36:18] [Server thread/INFO]: [CobblePulse-Claims] Clans CobblePulse détectés : tags de clan et territoires de clan actifs
+[09:36:18] [Server thread/INFO]: [CobblePulse-Claims] Prêt : 84 permissions de claim, 3 WorldBorders, 0 joueurs connus
+[09:36:18] [Server thread/INFO]: [CobblePulse-Ranch] OK : 1025 especes chargees (874 peuvent se reproduire), 0 pension(s)
+[09:36:22] [Server thread/WARN]: Skipping Entity with id cobblemon_pokemon_entity_placeholder
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] début des tests, phase 1
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS flags_referentiel - 83 du cahier des charges + pension ; n=84
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS flags_categories - [12, 14, 11, 16, 19, 12]
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS flag_block_break
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS flag_admin_verrouille
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS flag_chorus
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS flag_pension_ranch
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS flags_json
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS objets_registre
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS recettes
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS bordures_par_defaut
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS commandes_enregistrees
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mixins_charges - 13 classes internes 
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS eco_depart - 500
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS eco_29_min_rien - gagne=0
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS eco_palier_150 - gagne=150 accrued=650
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS eco_plafond_5000 - gagne=50
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS eco_plafond_bloque - gagne=0
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS eco_bonus_hors_plafond - 6000
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS eco_bonus_conserve - 1000
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS eco_grade_plafond - 10000
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS eco_grade_palier_300 - gagne=300
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS eco_claims_illimites
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS eco_afk
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS eco_sans_noeud_accrue
+[09:36:23] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS eco_definir_total - 7000
+[09:36:26] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS depart_500_blocs - bob=500
+[09:36:26] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 3061ms or 61 ticks behind
+[09:36:26] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS balise_coin_a - class_2338{x=5000, y=200, z=5000}
+[09:36:26] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS balise_creation - 400 blocs
+[09:36:26] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS solde_debite - dispo=1600
+[09:36:26] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS hors_claim_nature
+[09:36:26] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS refus_chevauchement - Cette zone chevauche « Territoire de Alice » (Alice).
+[09:36:26] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS refus_taille_min - Un claim doit mesurer au moins 5 × 5 blocs.
+[09:36:26] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS refus_solde - Solde insuffisant : 900 blocs requis, 500 disponibles.
+[09:36:26] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS refus_bordure - La zone dépasse la bordure du monde de cette dimension.
+[09:36:26] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS limite_claims_config - Territoire n°2 créé (10 × 10 = 100 blocs). / Vous possédez déjà le nombre maximal de territoires (1).
+[09:36:26] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS limite_claims_luckperms - 3
+[09:36:26] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS limite_claims_config_seule - 1
+[09:36:26] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS limite_claims_illimitee
+[09:36:26] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS limite_claims_defaut_10
+[09:36:27] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS redimension_mode - 1
+[09:36:27] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS redimension_applique - 5000..5024 500
+[09:36:27] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS redimension_solde - 1500
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS parcelle_creee - parent=1
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS parcelle_gratuite - 1500
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS parcelle_chevauchement_refuse - Cette parcelle chevauche « Parcelle n°3 ».
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS parcelle_hors_claim_refusee - Une parcelle doit être entièrement dans le claim principal.
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS visiteur_casse_refusee
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS proprietaire_casse
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS visiteur_entre
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS visiteur_porte_refusee
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS cmd_trust_access - {a71765e3-354c-3e6a-9ca5-85e9a319672f=ACCESS}
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS access_porte_ok_coffre_non
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS container_coffre_ok
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS build_construction_ok
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS build_lave_refusee - membre: DENY, proprio: bypass
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS cmd_untrust
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS co_maire
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS co_maire_limites - Seul le propriétaire peut nommer un Co-Maire.
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS trust_public - [60657884-228f-3f3b-89a8-8144c53893cd, *]
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS untrust_public
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS flag_visiteur_allow - Casser des blocs (visiteurs) : Autorisé
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS flag_verrou_ignore_surcharge
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS flag_verrou_refus_joueur - 🔒 « Casser des blocs » est verrouillée par le serveur.
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS flag_deverrou
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS flag_defaut
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS flag_admin_staff_seulement - 🔒 « Zone de vol » est verrouillée par le serveur.
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS flag_admin_retire
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS parcelle_heritage
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS parcelle_sans_heritage
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS parcelle_membre_propre
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS cmd_liste_noire - Commandes : liste noire (2 préfixe(s) bloqué(s)).
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS cmd_liste_blanche
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS cmd_tout_bloquer
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS cmd_proprio_exempte
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS cmd_defaut
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS cmd_prefixe
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS pvp_interdit - FAIL
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS pvp_degats_bloques
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS casse_reelle_refusee
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS evenement_casse
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS casse_reelle_proprio
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS coffre_visiteur_refuse
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS coffre_reel_refuse - FAIL
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS coffre_membre_ok
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS coffre_reel_autorise - CONSUME
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS pose_reelle_refusee
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS ramassage_refuse
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS ramassage_autorise
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS lacher_refuse_objet_rendu
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS pension_identifiee
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS pension_visiteur_refuse
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS pension_proprio_ok
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS pension_apres_trust
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS entree_refusee_repousse - x=4995.5
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS titre_ville - Bourg-Palette|Propriétaire : Alice | Clan : Sans clan
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS zone_sauvage - BAR:Zone sauvage
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS titre_sans_nom - Territoire de Alice|Clan : Sans clan
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS lunette_resume - [Territoires] Bourg-Palette (5005, 5005)
+  Propriétaire : Alice
+  Clan : Sans clan
+  Superficie : 500 blocs (25 × 20)
+  Typologie : Ville · n°1 · 1 parcelle(s)
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS reperes_blocs_fantomes - 60
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS explosion_claim_protegee - 49 -> 49
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS explosion_nature_detruit - 49 -> 44
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS explosion_entites_protegees - 10.0 -> 10.0
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS explosion_flag_allow - nature
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS feu_sans_propagation - Block{minecraft:oak_planks}
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS liquide_exterieur_bloque
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS piston_frontiere - vers claim=false interne=true
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS grief_mobs_bloque
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS fonte_feuilles_par_defaut
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS spawn_par_defaut
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS capture_visiteur_refusee
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS capture_proprio_ok
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS capture_membre_ok
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS capture_shiny_membre_refusee
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS blesser_sauvage - FAIL/PASS
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS soigneur_pc_visiteur_ok
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS fossiles_visiteur_refuse
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS combat_sauvage_visiteur_ok
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS machines_identifiees
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS conversion_admin - « Bourg-Palette » est maintenant un claim admin (sans coût en blocs).
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS titre_admin - Zone Administrative
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS relation_admin
+[09:36:28] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS conversion_retour - Territoire rendu à Alice.
+[09:36:29] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS bordure_rect_inside
+[09:36:29] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS bordure_nether_rectangle
+[09:36:29] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS bordure_end_centre
+[09:36:29] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS bordure_abords
+[09:36:29] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS teleport_hors_limite_annulee - x=9000.5
+[09:36:29] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS teleport_dans_limite_ok - x=9100.5
+[09:36:30] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS repoussement_doux - x=9998.499987515612
+[09:36:30] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS dimensions_enregistrees - [minecraft:overworld, minecraft:the_nether, minecraft:the_end]
+[09:36:30] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS portails_config_defaut
+[09:36:31] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS portail_joueur_non_allume - Block{minecraft:fire}[age=0,east=false,north=false,south=false,up=false,west=false]
+[09:36:31] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS portail_feu_sans_joueur_non_allume - Block{minecraft:fire}[age=0,east=false,north=false,south=false,up=false,west=false]
+[09:36:31] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS portail_staff_allume - Block{minecraft:nether_portal}[axis=x]
+[09:36:31] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS portail_passage_refuse_joueur
+[09:36:31] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS portail_passage_refuse_entite
+[09:36:31] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS portail_passage_staff
+[09:36:31] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS portail_zone_admin - Claim admin n°4 créé (10 × 7 = 70 blocs).
+[09:36:31] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS portail_zone_admin_desactivable
+[09:36:31] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS portail_destination_hors_bordure - x10400=false x8000=true
+[09:36:31] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mines_config
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_claim_admin - Claim admin n°5 créé (20 × 20 = 400 blocs).
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_reservee_staff - Réservé au staff : cobblepulse.admin.mine requis.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_refus_claim_joueur
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_refus_trop_bas
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_refus_hauteurs
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_journal_vide_avant
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Mine 5 : régénération de 4400 blocs
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Mine créée sur le claim 5 par Staffy (y 180 à 189)
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_creee - Zone de minage « Zone Administrative » créée (y 180 à 189) : remplissage en cours.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_objets_nettoyes
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_sortie_par_defaut - 5209.5 190.0 5209.5
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Mine 5 régénérée : 4400 blocs en 0 s
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS claim_admin_balise - ADMIN
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS zone_invulnerable
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS zone_faim
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS zone_inventaire
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS zone_vol
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS zone_meteo_heure - RAIN 18000
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS zone_spawn_verrouille_joueur
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS zone_sortie
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS zone_chute_amortie
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_remplie
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_sceau_fond
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_sceau_murs
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_interieur_melange
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_dessus_ouvert
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_journal_terrain - 4400 bloc(s) d'origine retenus dans 4 chunk(s)
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_journal_limite_a_la_boite - 0 hors de la boîte
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_melange_bloc_inconnu_ignore - Mélange enregistré : 2 bloc(s) (1 entrée(s) invalide(s) ou fusionnée(s)). Appliqué à la prochaine régénération.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Mine 5 : régénération de 4400 blocs
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_regeneration_manuelle - Régénération de « Zone Administrative » lancée.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Mine 5 régénérée : 4400 blocs en 0 s
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_taux_respectes - 0.486 sur 3240 blocs
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_casse_volume
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_casse_fond_refusee
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_casse_dessous_refusee
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_casse_mur_refusee
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_casse_dessus_refusee
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_pose_torche
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_pose_pierre_refusee
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_staff_contourne
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_casse_reelle - Block{minecraft:air}
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_fond_incassable_creatif - Block{minecraft:bedrock}
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_pas_de_parcelle - Pas de parcelle dans une zone de minage.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_refus_parcelle_joueur - Une zone de minage est toujours un claim admin (ou une parcelle d'un claim admin), jamais un claim joueur.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_claim_admin_hote - Claim admin n°9 créé (20 × 20 = 400 blocs).
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Mine 10 : régénération de 486 blocs
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Mine créée sur le claim 10 par Staffy (y 180 à 184)
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_parcelle - Zone de minage « Parcelle n°10 » créée (y 180 à 184) : remplissage en cours.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Mine 10 régénérée : 486 blocs en 0 s
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_parcelle_suppression_staff - Vous ne pouvez pas supprimer ce territoire.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_parcelle_redimension_staff - Zone de minage : seul le staff (cobblepulse.admin.mine) peut la redimensionner.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_jamais_rendue_a_un_joueur - C'est (ou ce claim contient) une zone de minage : une mine n'est jamais un claim joueur. Retirez d'abord la mine.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_parcelle_visiteur_mine
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_vue_ecran
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_action_reglages - 04:15
+[09:36:33] [Server thread/WARN]: [CobblePulse-Claims] Action refusée « mine_regen » de Bob : Nœud cobblepulse.admin.mine requis.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_action_refusee_joueur
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Mine 5 : régénération de 4400 blocs
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_planification_quotidienne
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_planification_une_fois
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Mine 10 : régénération de 405 blocs
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Mine 5 régénérée : 4400 blocs en 0 s
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Mine 10 régénérée : 405 blocs en 0 s
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Terrain de la mine « Parcelle n°10 » (claim 10) restauré : 81 blocs hors de la nouvelle boîte
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_profondeur_ancien_fond_restaure - Mine enregistrée : y 181 à 184, régénération chaque jour à 05:00. Nouvelle profondeur appliquée à la prochaine régénération. / Régénération de « Parcelle n°10 » lancée. / ancien fond : Block{minecraft:air}
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_profondeur_journal_garde
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_supprimee_avec_claim - Territoire « Zone Administrative » supprimé. La zone de minage disparaît : le terrain d'avant la mine est restauré.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_suppression_annoncee - Territoire « Zone Administrative » supprimé. La zone de minage disparaît : le terrain d'avant la mine est restauré.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_restauration_planifiee - travaux=1
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_reclamation_bloquee_pendant - Une ancienne zone de minage est en cours de restauration ici : réessayez dans quelques secondes.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Terrain de la mine « Parcelle n°10 » (claim 10) restauré : 405 blocs
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_restauration_terminee - travaux=0
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_terrain_d_avant - bedrock restante=0
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_sans_objet_au_sol
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS mine_reclamation_apres - Territoire n°11 créé (9 × 9 = 81 blocs).
+[09:36:33] [Server thread/INFO]: [CobblePulse] Alice a fondé le clan Testeurs.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS clans_tag - TST
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS clans_meme_clan
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS titre_avec_clan - Bourg-Palette|Propriétaire : Alice | Clan : [TST]
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS relations_couleurs - CLAN
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS relation_membre_cyan
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS vue_resume_carte - {"id":1,"parent":0,"name":"Bourg-Palette","named":true,"owner":"Alice","clan":"TST","type":"PLAYER","rel":"OTHER","dim":"minecraft:overworld","minX":5000,"minZ":5000,"maxX":5024,"maxZ":5019,"area":500}
+[09:36:33] [Server thread/WARN]: [CobblePulse-Claims] Flag refusé pour Bob : Vous ne pouvez pas modifier les permissions de ce territoire.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS action_refusee_non_proprio - {}
+[09:36:33] [Server thread/WARN]: [CobblePulse-Claims] Action refusée « convert_admin » de Bob : Conversion refusée : nœud cobblepulse.staff.convert_admin absent.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS action_conversion_refusee
+[09:36:33] [Server thread/WARN]: [CobblePulse-Claims] Action refusée « admin_economy » de Alice : Nœud cobblepulse.admin.config requis.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS action_admin_refusee - 30
+[09:36:33] [Server thread/WARN]: [CobblePulse-Claims] Action refusée « admin_border » de Alice : Nœud cobblepulse.admin.worldborder requis.
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS action_bordure_refusee
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS action_co_maire_ok
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS action_nom_nettoye - cBourg r-Palette
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS vue_gestion
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS vue_staff_conversion
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS vue_tableau_de_bord
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS vue_fiche
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS vue_admin
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS index_2500_claims - 2500 en 41 ms
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS index_exact
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS index_1M_lookups_rapides - 37 ms, 375383 touches
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS index_nettoye
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] PASS ecriture_differee - écritures=15
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] SELFTEST SUMMARY (phase 1): 224 pass, 0 fail
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims][selftest] SELFTEST DONE
+[09:36:33] [Server thread/INFO]: [CobblePulse-Claims] Configuration rechargée
+[09:36:33] [Server thread/INFO]: [Territoires] Configuration, permissions globales, WorldBorders et mines rechargées.
+[09:36:40] [Server thread/INFO]: Stopping the server
+[09:36:40] [Server thread/INFO]: Starting shutdown process...
+[09:36:40] [Server thread/INFO]: Closing storage...
+[09:36:40] [Server thread/INFO]: Goodbye!
+[09:36:40] [Server thread/INFO]: Stopping server
+[09:36:40] [Server thread/INFO]: Saving players
+[09:36:40] [Server thread/INFO]: Saving worlds
+[09:36:41] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[09:36:41] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[09:36:41] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[09:36:41] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[09:36:41] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[09:36:41] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[09:36:41] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved

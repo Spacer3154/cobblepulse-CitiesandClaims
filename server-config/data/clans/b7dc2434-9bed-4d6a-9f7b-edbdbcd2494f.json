@@ -1,0 +1,31 @@
+{
+  "id": "b7dc2434-9bed-4d6a-9f7b-edbdbcd2494f",
+  "name": "Testeurs",
+  "tag": "TST",
+  "tagColor": "&7",
+  "leader": "7181ffcf-4d63-3b3a-9030-44bb86f53889",
+  "mode": "INVITE_ONLY",
+  "description": "",
+  "influence": 0,
+  "warWins": 0,
+  "warLosses": 0,
+  "warDraws": 0,
+  "pvpWins": 0,
+  "pvpLosses": 0,
+  "createdAt": 1796376993671,
+  "members": {
+    "7181ffcf-4d63-3b3a-9030-44bb86f53889": {
+      "name": "Alice",
+      "role": "LEADER",
+      "joinedAt": 1796376993671
+    },
+    "60657884-228f-3f3b-89a8-8144c53893cd": {
+      "name": "Carol",
+      "role": "MEMBER",
+      "joinedAt": 1796376993677
+    }
+  },
+  "invites": {},
+  "requests": {},
+  "inventory": ""
+}

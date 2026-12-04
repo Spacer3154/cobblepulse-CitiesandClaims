@@ -1,0 +1,55 @@
+mods client : ['Cobblemon-fabric-1.8.4+1.21.1.jar', 'cobblepulse-citiesandclaims-1.5.0.jar', 'cobblepulse-clans.jar', 'cobblepulse-ranch.jar', 'fabric-api-0.116.18+1.21.1.jar', 'fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar', 'journeymap.jar', 'xaerominimap.jar', 'xaeroworldmap.jar']
+preparation du client : code 0
+serveur pret : True
+$ xvfb-run -n 98 -s -screen 0 1280x720x24 /usr/bin/python3 -m portablemc --main-dir /home/runner/work/cobblepulse-CitiesandClaims/cobblepulse-CitiesandClaims/run-prod-client --work-dir /home/runner/work/cobblepulse-CitiesandClaims/cobblepulse-CitiesandClaims/run-prod-client start -u ClaimsTest --resolution 1280x720 --jvm /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64/bin/java --jvm-args=-Xmx3G -Dcobblepulse_claims.livetest=true -s 127.0.0.1 -p 25565 fabric:1.21.1:0.19.5
+client termine (220 s)
+[09:39:15] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS outils_recus
+[09:39:15] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS sync_connecte - dim=minecraft:overworld
+[09:39:17] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS coin_a_repere
+[09:39:20] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS claim_cree_et_synchronise - 336
+[09:39:20] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS rendu_3d_actif - frames=848
+[09:39:26] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS touche_ouvre_gestion - fr.cobblepulse.claims.client.screen.ClaimManagerScreen@55317a5a
+[09:39:28] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS nom_de_ville_par_ecran - Ville renommée « Bourg-Palette ».
+[09:39:33] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS matrice_flag_modifie - ALLOW
+[09:39:35] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS sous_panneau_commandes
+[09:39:37] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS commandes_liste_noire
+[09:39:39] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS membres_trust_public
+[09:39:46] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS parcelle_creee
+[09:39:50] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS onglet_parcelles
+[09:39:52] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS rendu_3d_force_sans_outil
+[09:40:02] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS tableau_de_bord_nature - fr.cobblepulse.claims.client.screen.DashboardScreen@4d0f7827
+[09:40:02] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS luckperms_plafond_12000 - 12000
+[09:40:02] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS luckperms_palier_300 - 300
+[09:40:02] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS compte_a_rebours - 1699021
+[09:40:06] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS maj_touche_admin - fr.cobblepulse.claims.client.screen.AdminClaimsHubScreen@6c981f62
+[09:40:08] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS admin_permissions_globales - fr.cobblepulse.claims.client.screen.AdminPermissionsConfigScreen@3ca549ab
+[09:40:14] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS bordure_synchronisee - 2880.0
+[09:40:18] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS teleport_hors_bordure_annulee - pos=(2030.5, 151.0, 2025.5)
+[09:40:20] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS decouverte_chunk_joueur - chunks decouverts=259
+[09:40:20] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS decouverte_regle_serveur - config sync.map_discovery_required
+[09:40:20] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS decouverte_formes_carte - erreurs=0 anneau=1/1
+[09:40:22] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS decouverte_masque_inexplore - x=2412
+[09:40:22] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS decouverte_visible_explore
+[09:40:22] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS decouverte_journeymap - masques=3 partiels=1 overlays=4
+[09:40:22] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS decouverte_revele
+[09:40:22] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS decouverte_sauvegarde - 260 -> 260
+[09:40:24] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS journeymap_overlays - pret=true overlays=5
+[09:40:24] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS xaero_surligneur - wm=1 mm=0
+[09:40:37] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS journeymap_plein_ecran - journeymap.client.ui.fullscreen.Fullscreen@7cb27dd8
+[09:40:45] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS conversion_admin_synchronisee - ADMIN
+[09:40:51] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS mine_ecran_creation - fr.cobblepulse.claims.client.screen.MineScreen@691cf117
+[09:40:55] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS mine_creee_par_ecran - Zone de minage « Parcelle n°2513 » créée (y 138 à 150) : remplissage en cours.
+[09:40:55] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS mine_sceau_bedrock - Block{minecraft:bedrock} Block{minecraft:bedrock} Block{minecraft:deepslate}[axis=y]
+[09:40:57] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS selecteur_blocs - 1392 blocs, [minecraft:diamond_block, minecraft:diamond_ore, minecraft:deepslate_diamond_ore]
+[09:40:57] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS selecteur_blocs_mods - [cobblemon:fire_stone_block, cobblemon:fire_stone_ore, cobblemon:deepslate_fire_stone_ore, cobblemon:nether_fire_stone_ore]
+[09:41:01] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS selecteur_ajoute_au_melange - minecraft:amethyst_block
+[09:41:01] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS taux_saisi - 12.5
+[09:41:01] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS ramener_a_100 - 100.0
+[09:41:03] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS melange_enregistre - Mélange enregistré : 16 bloc(s). Appliqué à la prochaine régénération.
+[09:41:05] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS heure_regeneration - Mine enregistrée : y 138 à 150, régénération chaque jour à 03:30.
+[09:41:07] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS preregalges_affiches
+[09:41:11] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS onglet_minage - fr.cobblepulse.claims.client.screen.ClaimManagerScreen@4c99d25b
+[09:41:15] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS mine_joueur_evacue - (2004.5, 151.0, 2004.5)
+[09:41:23] [Render thread/INFO]: [CobblePulse-Claims][livetest] PASS fiche_lecture_seule - fr.cobblepulse.claims.client.screen.ClaimInfoScreen@542e5f9f
+[09:41:25] [Render thread/INFO]: [CobblePulse-Claims][livetest] LIVETEST SUMMARY: 48 pass, 0 fail
+captures : ['client-latest.log', 'client.log', 'live_01_coin_a.png', 'live_02_claim_3d.png', 'live_03_titre_entree.png', 'live_04_gestion_general.png', 'live_05_gestion_nommee.png', 'live_06_permissions.png', 'live_07_recherche.png', 'live_08_commandes.png', 'live_09_membres.png', 'live_10_parcelles.png', 'live_11_rendu_3d_bouton.png', 'live_12_lunette.png', 'live_13_tableau_de_bord.png', 'live_14_options_client.png', 'live_15_admin_territoires.png', 'live_16_admin_permissions.png', 'live_17_admin_economie.png', 'live_18_admin_bordures.png', 'live_19_worldborder_3d.png', 'live_20_minimaps.png', 'live_21_xaero_worldmap.png', 'live_22_journeymap.png', 'live_23_fiche_info.png', 'live_24_mine_creation.png', 'live_25_mine_ecran.png', 'live_26_selecteur_blocs.png', 'live_27_melange_modifie.png', 'live_28_mine_preregalges.png', 'live_29_onglet_minage.png', 'server.log', 'steps.txt']
