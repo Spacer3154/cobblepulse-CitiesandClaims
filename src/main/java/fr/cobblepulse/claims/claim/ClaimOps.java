@@ -185,7 +185,8 @@ public final class ClaimOps {
         if (!Perms.has(p, Perms.CONVERT_ADMIN)) return Res.no("Permission cobblepulse.staff.convert_admin requise.");
         Claim top = ClaimManager.top(c);
         if (!top.isAdmin()) return Res.no("Ce n'est pas un claim admin.");
-        if (fr.cobblepulse.claims.mine.Mines.get(top.id) != null) return Res.no("C'est une zone de minage : retirez d'abord la mine.");
+        if (fr.cobblepulse.claims.mine.Mines.touches(top))
+            return Res.no("C'est (ou ce claim contient) une zone de minage : une mine n'est jamais un claim joueur. Retirez d'abord la mine.");
         if (owner == null) {
             owner = top.formerOwner;
             name = top.formerOwnerName;

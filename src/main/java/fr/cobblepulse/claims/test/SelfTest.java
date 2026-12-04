@@ -959,26 +959,39 @@ public final class SelfTest {
         // pas de parcelle dans une mine
         ClaimManager.Result sub = ClaimManager.createSub(staff, mineClaim, MX + 2, MZ + 2, MX + 6, MZ + 6);
         check("mine_pas_de_parcelle", !sub.ok(), sub.message());
-        // parcelle de minage dans le claim d'un joueur (creee par le staff)
+        // jamais dans un claim joueur (04/12) : ni le claim lui-meme ni une de ses parcelles
         BlockEconomy.get(carol.getUUID()).accrued += 2000;
         ClaimManager.Result cr = ClaimManager.create(carol, "minecraft:overworld", MX + 100, MZ, MX + 119, MZ + 19, false);
         carolClaim = cr.claim();
-        check("mine_claim_joueur_hote", cr.ok(), cr.message());
-        if (carolClaim == null) return;
+        if (carolClaim != null) {
+            ClaimManager.Result ps = ClaimManager.createSub(staff, carolClaim, MX + 102, MZ + 2, MX + 110, MZ + 10);
+            fr.cobblepulse.claims.mine.MineOps.Res onPlayer = fr.cobblepulse.claims.mine.MineOps.create(staff, carolClaim, MY0, MY0 + 4);
+            fr.cobblepulse.claims.mine.MineOps.Res onPlayerSub = ps.claim() == null ? null : fr.cobblepulse.claims.mine.MineOps.create(staff, ps.claim(), MY0, MY0 + 4);
+            check("mine_refus_parcelle_joueur", !onPlayer.ok() && onPlayerSub != null && !onPlayerSub.ok() && onPlayerSub.message().contains("jamais un claim joueur")
+                    && fr.cobblepulse.claims.mine.Mines.of(ps.claim()) == null, onPlayerSub == null ? ps.message() : onPlayerSub.message());
+            ClaimManager.delete(carolClaim);
+        } else check("mine_refus_parcelle_joueur", false, cr.message());
+        // parcelle de minage dans un claim admin
+        ClaimManager.Result hr = ClaimManager.create(staff, "minecraft:overworld", MX + 100, MZ, MX + 119, MZ + 19, true);
+        mineHost = hr.claim();
+        check("mine_claim_admin_hote", hr.ok(), hr.message());
+        if (mineHost == null) return;
         subBefore = boxHash(MX + 102, MY0 - 1, MZ + 2, MX + 110, MY0 + 4, MZ + 10);
         subOldFloor = level.getBlockState(new BlockPos(MX + 105, MY0 - 1, MZ + 5));
-        ClaimManager.Result s = ClaimManager.createSub(staff, carolClaim, MX + 102, MZ + 2, MX + 110, MZ + 10);
+        ClaimManager.Result s = ClaimManager.createSub(staff, mineHost, MX + 102, MZ + 2, MX + 110, MZ + 10);
         mineSub = s.claim();
         fr.cobblepulse.claims.mine.MineOps.Res ms = mineSub == null ? null : fr.cobblepulse.claims.mine.MineOps.create(staff, mineSub, MY0, MY0 + 4);
         check("mine_parcelle", ms != null && ms.ok() && fr.cobblepulse.claims.mine.Mines.of(mineSub) != null, ms == null ? s.message() : ms.message());
         if (mineSub == null) return;
         for (int i = 0; i < 20 && fr.cobblepulse.claims.mine.MineRegen.running(mineSub.id); i++) fr.cobblepulse.claims.mine.MineRegen.tick(server);
         ClaimOps.Res del = ClaimOps.delete(carol, mineSub);
-        ClaimOps.Res delTop = ClaimOps.delete(carol, carolClaim);
+        ClaimOps.Res delTop = ClaimOps.delete(carol, mineHost);
         check("mine_parcelle_suppression_staff", !del.ok() && !delTop.ok() && ClaimManager.get(mineSub.id) != null, del.message());
         ClaimManager.Result rs = ClaimManager.resize(carol, mineSub, MX + 102, MZ + 2, MX + 112, MZ + 12);
         check("mine_parcelle_redimension_staff", !rs.ok(), rs.message());
-        check("mine_parcelle_proprietaire_soumis", !Protection.check(carol, level, new BlockPos(MX + 105, MY0 - 1, MZ + 5), Flags.BLOCK_BREAK)
+        ClaimOps.Res toPlayer = ClaimOps.convertToPlayer(staff, mineHost, carol.getUUID(), "Carol");
+        check("mine_jamais_rendue_a_un_joueur", !toPlayer.ok() && mineHost.isAdmin(), toPlayer.message());
+        check("mine_parcelle_visiteur_mine", !Protection.check(carol, level, new BlockPos(MX + 105, MY0 - 1, MZ + 5), Flags.BLOCK_BREAK)
                 && Protection.check(carol, level, new BlockPos(MX + 105, MY0 + 2, MZ + 5), Flags.BLOCK_BREAK), "");
         // vue de l'ecran
         JsonObject v = fr.cobblepulse.claims.mine.MineViews.mine(staff, mineClaim);
@@ -1026,11 +1039,11 @@ public final class SelfTest {
                     up.message() + " / " + rg.message() + " / ancien fond : " + level.getBlockState(oldFloor));
             check("mine_profondeur_journal_garde", TerrainJournal.loadedEntries(level, mineSub) > 0, "");
         }
-        // suppression du claim joueur (staff) : la parcelle de minage disparait et le terrain d'avant revient
-        if (carolClaim != null) {
+        // suppression du claim admin hote (staff) : la parcelle de minage disparait et le terrain d'avant revient
+        if (mineHost != null) {
             int sid = mineSub == null ? -1 : mineSub.id;
-            boolean announce = ClaimOps.minesToRestore(carolClaim);
-            ClaimOps.Res del = ClaimOps.delete(staff, carolClaim);
+            boolean announce = ClaimOps.minesToRestore(mineHost);
+            ClaimOps.Res del = ClaimOps.delete(staff, mineHost);
             check("mine_supprimee_avec_claim", del.ok() && fr.cobblepulse.claims.mine.Mines.get(sid) == null, del.message());
             check("mine_suppression_annoncee", announce && del.message().contains("terrain d'avant"), del.message());
             check("mine_restauration_planifiee", TerrainRestore.pending(sid), "travaux=" + TerrainRestore.pendingJobs());

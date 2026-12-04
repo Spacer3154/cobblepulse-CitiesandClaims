@@ -430,7 +430,17 @@ final class LiveTest {
             ClientState.CLAIMS.remove(-4242);
             ClientState.version++;
         });
-        // zone de minage (02/12) sur la parcelle X+2..X+6 / Z+2..Z+6 : creation par l'ecran, selecteur de blocs, melange
+        // une mine n'est jamais un claim joueur (04/12) : le claim devient d'abord un claim admin
+        step(mc -> {
+            mc.setScreen(null);
+            cmd(mc, "tp @s " + (X + 12) + " " + (Y + 1) + " " + (Z + 10) + " 0 10");
+        });
+        step(mc -> cmd(mc, "claimadmin convertir admin"));
+        step(mc -> {
+            ClientState.CClaim c = ClientState.get(claimId);
+            check("conversion_admin_synchronisee", c != null && c.isAdmin() && "ADMIN".equals(c.rel), c == null ? "" : c.rel);
+        });
+        // zone de minage (02/12) sur la parcelle X+2..X+6 / Z+2..Z+6, devenue parcelle admin : ecran, selecteur, melange
         step(mc -> {
             mc.setScreen(null);
             cmd(mc, "tp @s " + (X + 4) + " " + (Y + 1) + " " + (Z + 4) + " 0 30");
@@ -531,17 +541,12 @@ final class LiveTest {
             a.addProperty("id", subId);
             ClaimsClient.action("mine_remove", a);
         });
-        // fiche d'un tiers : le claim devient admin et le joueur n'est plus operateur
+        // fiche d'un tiers : le claim est admin et le joueur n'est plus operateur
         step(mc -> {
             mc.setScreen(null);
             cmd(mc, "tp @s " + (X + 12) + " " + (Y + 1) + " " + (Z + 10) + " 0 10");
         });
-        step(mc -> cmd(mc, "claimadmin convertir admin"));
-        step(mc -> {
-            ClientState.CClaim c = ClientState.get(claimId);
-            check("conversion_admin_synchronisee", c != null && c.isAdmin() && "ADMIN".equals(c.rel), c == null ? "" : c.rel);
-            cmd(mc, "deop " + mc.player.getGameProfile().getName());
-        });
+        step(mc -> cmd(mc, "deop " + mc.player.getGameProfile().getName()));
         step(mc -> ClaimsClient.pressContextKey(mc));
         step(mc -> {
             check("fiche_lecture_seule", mc.screen instanceof ClaimInfoScreen, String.valueOf(mc.screen));

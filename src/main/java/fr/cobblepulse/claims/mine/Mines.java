@@ -28,7 +28,8 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Zones de minage (demande du 02/12) : claim admin ou parcelle dont un volume (rectangle du claim, entre y_min et y_max)
+ * Zones de minage (demande du 02/12) : claim admin ou parcelle d'un claim admin (jamais un claim joueur, 04/12) dont un
+ * volume (rectangle du claim, entre y_min et y_max)
  * est rempli d'un melange pondere de blocs et regenere chaque jour. Le volume est enferme dans un « sceau » de bedrock :
  * fond en y_min - 1 et murs sur le pourtour du claim, ouvert en haut. Creation et reglages reserves au staff
  * (cobblepulse.admin.mine). Donnees : config/cobblepulse/claims/mines.json (aussi modifiable a la main, puis
@@ -79,7 +80,7 @@ public final class Mines {
         /** Annonces a tous les joueurs (false : seulement ceux de la dimension de la mine). */
         public boolean announce_to_all = true;
         /**
-         * Suppression du claim de la mine (ou du claim qui contient la parcelle) : le volume et le sceau de bedrock
+         * Suppression du claim de la mine (ou du claim admin qui contient la parcelle) : le volume et le sceau de bedrock
          * redeviennent le terrain d'avant la mine. L'etat d'origine de chaque bloc est retenu dans son chunk.
          */
         public boolean restore_terrain_on_delete = true;
@@ -160,6 +161,14 @@ public final class Mines {
         }
         data = d;
         refreshIds();
+        for (String k : d.mines.keySet()) {
+            try {
+                Claim c = ClaimManager.get(Integer.parseInt(k));
+                if (c != null && !ClaimManager.top(c).isAdmin())
+                    CobblePulseClaims.LOG.warn("[CobblePulse-Claims] Mine {} dans un claim joueur : une mine est toujours un claim admin, elle ne se régénère plus (à supprimer par le staff)", k);
+            } catch (NumberFormatException ignored) {
+            }
+        }
         // melanges : blocs inconnus signales au chargement
         for (Map.Entry<String, Mine> e : d.mines.entrySet()) warnUnknown("mine " + e.getKey(), e.getValue().composition);
         warnUnknown("default_composition", d.default_composition);
@@ -313,7 +322,9 @@ public final class Mines {
     /** Raison du refus, ou null si la zone peut etre (ou rester) une mine avec ces hauteurs. */
     public static String validate(Claim c, int yMin, int yMax, Level level) {
         if (c == null) return "Aucun territoire ici.";
-        if (!c.isSub() && !c.isAdmin()) return "Une zone de minage est un claim admin ou une parcelle.";
+        Claim top = ClaimManager.top(c);
+        if (top == null || !top.isAdmin() || !c.isAdmin())
+            return "Une zone de minage est toujours un claim admin (ou une parcelle d'un claim admin), jamais un claim joueur.";
         if (!c.isSub() && !c.children.isEmpty()) return "Supprimez d'abord les parcelles de ce claim.";
         if (c.maxX - c.minX < 2 || c.maxZ - c.minZ < 2) return "Il faut au moins 3 × 3 blocs (murs de bedrock compris).";
         if (yMax < yMin) return "La hauteur haute doit être au-dessus de la basse.";
