@@ -97,6 +97,7 @@ public final class Views {
         cl.addProperty("created", c.created);
         cl.addProperty("parentName", c.isSub() ? top.displayName() : "");
         cl.addProperty("formerOwner", top.formerOwnerName == null ? "" : top.formerOwnerName);
+        cl.addProperty("mineRestore", fr.cobblepulse.claims.claim.ClaimOps.minesToRestore(c));
         o.add("claim", cl);
         TrustLevel lvl = Access.trust(c, p.getUUID());
         boolean staff = Perms.staff(p);

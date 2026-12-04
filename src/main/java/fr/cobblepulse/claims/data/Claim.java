@@ -40,6 +40,8 @@ public class Claim {
     public UUID formerOwner;
     public String formerOwnerName;
     public long created;
+    /** Zone de minage : chunks ou l'etat d'origine des blocs est retenu (restauration a la suppression). */
+    public Set<Long> journalChunks = new HashSet<>();
 
     /** Sous-zones (reconstruit au chargement, non sauvegarde). */
     public transient List<Claim> children = new ArrayList<>();
@@ -97,6 +99,7 @@ public class Claim {
         if (commands.list == null) commands.list = new ArrayList<>();
         if (settings == null) settings = new ClaimSettings();
         if (type == null) type = ClaimType.PLAYER;
+        if (journalChunks == null) journalChunks = new HashSet<>();
         if (ownerName == null) ownerName = "";
         if (children == null) children = new ArrayList<>();
         trusted.values().removeIf(v -> v == null);

@@ -43,6 +43,8 @@ public final class ClaimManager {
         }
     }
 
+    static final String RESTORING_MSG = "Une ancienne zone de minage est en cours de restauration ici : réessayez dans quelques secondes.";
+
     private ClaimManager() {}
 
     // ------------------------------------------------------------------ chargement
@@ -171,6 +173,7 @@ public final class ClaimManager {
         if (!WorldBorders.rectInside(dim, minX, minZ, maxX, maxZ)) return Result.fail("La zone dépasse la bordure du monde de cette dimension.");
         Set<Claim> over = INDEX.overlapping(dim, minX, minZ, maxX, maxZ);
         if (!over.isEmpty()) return Result.fail(overlapMessage(over));
+        if (fr.cobblepulse.claims.restore.TerrainRestore.blocks(dim, minX, minZ, maxX, maxZ)) return Result.fail(RESTORING_MSG);
         if (!admin) {
             if (actor == null) return Result.fail("Joueur requis.");
             if (!Perms.has(actor, Perms.CREATE)) return Result.fail("Vous n'avez pas le droit de réserver un territoire.");
@@ -248,6 +251,7 @@ public final class ClaimManager {
         for (Claim o : INDEX.overlapping(c.dimension, minX, minZ, maxX, maxZ)) {
             if (o != c) return Result.fail(overlapMessage(List.of(o)));
         }
+        if (fr.cobblepulse.claims.restore.TerrainRestore.blocks(c.dimension, minX, minZ, maxX, maxZ)) return Result.fail(RESTORING_MSG);
         for (Claim s : c.children) {
             if (!(s.minX >= minX && s.maxX <= maxX && s.minZ >= minZ && s.maxZ <= maxZ))
                 return Result.fail("La parcelle « " + s.displayName() + " » sortirait du claim.");

@@ -33,6 +33,7 @@
     "ItemEntityMixin",
     "LavaFluidMixin",
     "LeavesBlockMixin",
+    "LevelChunkMixin",
     "LivingEntityMixin",
     "MinecraftServerMixin",
     "NaturalSpawnerMixin",

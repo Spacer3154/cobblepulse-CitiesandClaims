@@ -185,6 +185,9 @@ public final class MineRegen {
         if (err != null) return err;
         evacuate(level, c, m);
         clearEntities(level, c, m);
+        int[] box = Mines.box(c, m);
+        if (m.filled_box != null && !java.util.Arrays.equals(m.filled_box, box)) fr.cobblepulse.claims.restore.TerrainRestore.scheduleTrim(c, m);
+        m.filled_box = box;
         Job j = new Job(c.id, level, c, m, System.nanoTime() ^ c.id);
         JOBS.put(c.id, j);
         m.last_regen = System.currentTimeMillis();
@@ -210,7 +213,7 @@ public final class MineRegen {
     }
 
     /** Objets au sol, orbes, blocs qui tombent et Pokemon sauvages dans le volume ; les Pokemon des joueurs vont a la sortie. */
-    static void clearEntities(ServerLevel level, Claim c, Mines.Mine m) {
+    public static void clearEntities(ServerLevel level, Claim c, Mines.Mine m) {
         AABB box = new AABB(c.minX, m.y_min - 1, c.minZ, c.maxX + 1, m.y_max + 1, c.maxZ + 1);
         double[] e = exit(c, m);
         for (Entity en : level.getEntitiesOfClass(Entity.class, box, en -> !(en instanceof ServerPlayer))) {

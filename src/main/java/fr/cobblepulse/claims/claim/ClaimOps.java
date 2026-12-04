@@ -158,8 +158,18 @@ public final class ClaimOps {
         if (fr.cobblepulse.claims.mine.Mines.touches(c) && !Perms.has(p, Perms.ADMIN_MINE))
             return Res.no("Ce territoire est (ou contient) une zone de minage : suppression réservée au staff (cobblepulse.admin.mine).");
         String n = c.displayName();
+        boolean mineTerrain = minesToRestore(c);
         ClaimManager.delete(c);
-        return Res.ok((c.isSub() ? "Parcelle « " : "Territoire « ") + n + " » supprimé" + (c.isSub() || c.isAdmin() ? "." : " : " + c.area() + " blocs rendus."));
+        return Res.ok((c.isSub() ? "Parcelle « " : "Territoire « ") + n + " » supprimé" + (c.isSub() || c.isAdmin() ? "." : " : " + c.area() + " blocs rendus.")
+                + (mineTerrain ? " La zone de minage disparaît : le terrain d'avant la mine est restauré." : ""));
+    }
+
+    /** Le claim est (ou contient) une mine dont le terrain d'origine est connu et sera restaure a la suppression. */
+    public static boolean minesToRestore(Claim c) {
+        if (!fr.cobblepulse.claims.mine.Mines.settings().restore_terrain_on_delete) return false;
+        if (fr.cobblepulse.claims.mine.Mines.get(c.id) != null && !c.journalChunks.isEmpty()) return true;
+        for (Claim s : c.children) if (fr.cobblepulse.claims.mine.Mines.get(s.id) != null && !s.journalChunks.isEmpty()) return true;
+        return false;
     }
 
     public static Res convertToAdmin(ServerPlayer p, Claim c) {

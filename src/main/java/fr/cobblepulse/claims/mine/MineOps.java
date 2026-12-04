@@ -126,6 +126,9 @@ public final class MineOps {
         Res g = guard(p, c, true);
         if (g != null) return g;
         Mines.remove(c.id);
+        // les blocs restent : le terrain d'origine n'est plus a restaurer
+        c.journalChunks.clear();
+        fr.cobblepulse.claims.storage.Store.saveClaim(c);
         return Res.ok("« " + c.displayName() + " » n'est plus une zone de minage (les blocs restent en place, le territoire aussi).");
     }
 

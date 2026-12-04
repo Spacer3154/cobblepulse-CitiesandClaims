@@ -183,6 +183,7 @@ public final class ClaimCommands {
                     + " ? ").withStyle(ChatFormatting.YELLOW)).append(Component.literal("[Confirmer]").withStyle(s -> s.withColor(ChatFormatting.RED).withBold(true)
                     .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/claim abandonner confirmer"))
                     .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Suppression définitive"))))));
+            if (ClaimOps.minesToRestore(cl)) Msg.info(p, "La zone de minage disparaîtra : le terrain d'avant la mine sera restauré.");
             return 1;
         }
         ABANDON_CONFIRM.remove(p.getUUID());

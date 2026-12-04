@@ -64,6 +64,8 @@ public final class Mines {
         public List<Entry> composition = new ArrayList<>();
         /** Derniere regeneration (millisecondes epoch). */
         public long last_regen;
+        /** Boite remplie a la derniere regeneration (x1, y1, z1, x2, y2, z2) : ce qui en sort retrouve son terrain d'origine. */
+        public int[] filled_box;
     }
 
     public static final class Data {
@@ -76,6 +78,11 @@ public final class Mines {
         public List<Integer> warnings_seconds = new ArrayList<>(List.of(600, 60, 10));
         /** Annonces a tous les joueurs (false : seulement ceux de la dimension de la mine). */
         public boolean announce_to_all = true;
+        /**
+         * Suppression du claim de la mine (ou du claim qui contient la parcelle) : le volume et le sceau de bedrock
+         * redeviennent le terrain d'avant la mine. L'etat d'origine de chaque bloc est retenu dans son chunk.
+         */
+        public boolean restore_terrain_on_delete = true;
         /** Blocs que les joueurs peuvent poser dans le volume (ils disparaissent a la regeneration). */
         public List<String> allowed_place = new ArrayList<>(List.of("minecraft:torch", "minecraft:soul_torch", "minecraft:redstone_torch",
                 "minecraft:ladder", "minecraft:scaffolding", "minecraft:lantern", "minecraft:soul_lantern"));
@@ -87,6 +94,8 @@ public final class Mines {
     }
 
     private static Data data = new Data();
+    /** Identifiants des claims-mines (lecture rapide pour le journal du terrain, a chaque pose de bloc). */
+    private static volatile it.unimi.dsi.fastutil.ints.IntOpenHashSet ids = new it.unimi.dsi.fastutil.ints.IntOpenHashSet();
 
     private Mines() {}
 
@@ -150,6 +159,7 @@ public final class Mines {
             if (m.regen_time == null) m.regen_time = "";
         }
         data = d;
+        refreshIds();
         // melanges : blocs inconnus signales au chargement
         for (Map.Entry<String, Mine> e : d.mines.entrySet()) warnUnknown("mine " + e.getKey(), e.getValue().composition);
         warnUnknown("default_composition", d.default_composition);
@@ -186,14 +196,51 @@ public final class Mines {
 
     public static void put(int claimId, Mine m) {
         data.mines.put(String.valueOf(claimId), m);
+        refreshIds();
         save();
     }
 
     public static boolean remove(int claimId) {
         MineRegen.cancel(claimId);
         boolean had = data.mines.remove(String.valueOf(claimId)) != null;
+        refreshIds();
         if (had) save();
         return had;
+    }
+
+    private static void refreshIds() {
+        it.unimi.dsi.fastutil.ints.IntOpenHashSet s = new it.unimi.dsi.fastutil.ints.IntOpenHashSet();
+        for (String k : data.mines.keySet()) {
+            try {
+                s.add(Integer.parseInt(k));
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        ids = s;
+    }
+
+    /** Lecture rapide (journal du terrain). */
+    public static boolean isMine(int claimId) {
+        return ids.contains(claimId);
+    }
+
+    public static boolean any() {
+        return !ids.isEmpty();
+    }
+
+    /** Boite de la mine : volume + sceau (x1, y1, z1, x2, y2, z2). */
+    public static int[] box(Claim c, Mine m) {
+        return new int[]{c.minX, m.y_min - 1, c.minZ, c.maxX, m.y_max, c.maxZ};
+    }
+
+    /**
+     * Claim supprime : si c'etait une mine, son volume et son sceau redeviennent le terrain d'avant (restauration
+     * progressive), puis la mine est oubliee. Appele pour chaque claim supprime (parcelles comprises).
+     */
+    public static void onClaimRemoved(Claim c) {
+        Mine m = get(c.id);
+        if (m != null && data.restore_terrain_on_delete) fr.cobblepulse.claims.restore.TerrainRestore.scheduleMine(c, m);
+        remove(c.id);
     }
 
     /** Le claim est une mine, ou un claim principal qui en contient une (parcelle). */

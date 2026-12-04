@@ -92,6 +92,10 @@ public class ClaimManagerScreen extends BaseScreen {
         return c.has(k) && !c.get(k).isJsonNull() ? c.get(k).getAsString() : "";
     }
 
+    private boolean cb(String k) {
+        return claim().has(k) && claim().get(k).getAsBoolean();
+    }
+
     private int ci(String k) {
         return claim().has(k) ? claim().get(k).getAsInt() : 0;
     }
@@ -221,7 +225,8 @@ public class ClaimManagerScreen extends BaseScreen {
         if (perm("delete"))
             autoButton(g, bx, by, armedLabel("delete", isSub() ? "Supprimer la parcelle" : "Abandonner"), UiKit.ERROR, true, () -> {
                 if (confirm("delete")) send("delete", args("id", ci("id")));
-            }, "Suppression définitive" + (isSub() ? "" : " (les blocs sont rendus)"));
+            }, "Suppression définitive" + (isSub() ? "" : " (les blocs sont rendus)")
+                    + (cb("mineRestore") ? ". La zone de minage disparaît : le terrain d'avant la mine est restauré." : ""));
 
         // apercu 2D
         int mxX = x + lw + 6, mw = w - lw - 6;

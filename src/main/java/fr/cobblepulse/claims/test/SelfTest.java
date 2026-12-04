@@ -30,6 +30,8 @@ import fr.cobblepulse.claims.net.Views;
 import fr.cobblepulse.claims.perm.Perms;
 import fr.cobblepulse.claims.protect.CommandGuard;
 import fr.cobblepulse.claims.protect.Interactions;
+import fr.cobblepulse.claims.restore.TerrainJournal;
+import fr.cobblepulse.claims.restore.TerrainRestore;
 import fr.cobblepulse.claims.storage.Store;
 import fr.cobblepulse.claims.tools.FakeVisuals;
 import fr.cobblepulse.claims.tools.InspectorService;
@@ -296,6 +298,7 @@ public final class SelfTest {
         step(6, SelfTest::minesFilled);
         step(6, SelfTest::minesRules);
         step(4, SelfTest::minesSchedule);
+        step(10, SelfTest::minesRestored);
         step(2, SelfTest::integrations);
         step(2, SelfTest::actions);
         step(2, SelfTest::spatialIndex);
@@ -844,6 +847,18 @@ public final class SelfTest {
 
     private static Claim mineClaim, mineHost, mineSub, carolClaim;
     private static final int MX = X0 + 200, MZ = Z0 + 200, MY0 = 180, MY1 = 189;
+    private static long mineBefore, subBefore;
+    private static BlockState subOldFloor;
+    private static int mineSubId = -1;
+
+    /** Empreinte des blocs d'une boite (ordre fixe ; identifiants d'etat stables d'un demarrage a l'autre). */
+    private static long boxHash(int x1, int y1, int z1, int x2, int y2, int z2) {
+        long h = 1125899906842597L;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = x1; x <= x2; x++) for (int z = z1; z <= z2; z++) for (int y = y1; y <= y2; y++)
+            h = 31 * h + net.minecraft.world.level.block.Block.getId(level.getBlockState(p.set(x, y, z)));
+        return h;
+    }
 
     private static void minesSetup() {
         check("mines_config", Files.exists(ClaimsConfig.dir().resolve("mines.json")) && fr.cobblepulse.claims.mine.Mines.settings().presets.size() >= 4
@@ -865,6 +880,8 @@ public final class SelfTest {
         ItemEntity junk = new ItemEntity(level, MX + 5.5, MY0 + 3, MZ + 5.5, new ItemStack(Items.DIRT));
         level.addFreshEntity(junk);
         alice.setPos(MX + 6.5, MY0 + 2, MZ + 6.5);
+        mineBefore = boxHash(MX, MY0 - 1, MZ, MX + 19, MY1, MZ + 19);
+        check("mine_journal_vide_avant", mineClaim.journalChunks.isEmpty(), "");
         fr.cobblepulse.claims.mine.MineOps.Res ok = fr.cobblepulse.claims.mine.MineOps.create(staff, mineClaim, MY0, MY1);
         check("mine_creee", ok.ok() && fr.cobblepulse.claims.mine.Mines.of(mineClaim) != null && fr.cobblepulse.claims.mine.MineRegen.running(mineClaim.id), ok.message());
         check("mine_objets_nettoyes", junk.isRemoved(), "");
@@ -894,6 +911,13 @@ public final class SelfTest {
         check("mine_sceau_murs", walls, "");
         check("mine_interieur_melange", inner, "");
         check("mine_dessus_ouvert", !level.getBlockState(new BlockPos(MX + 5, MY1 + 1, MZ + 5)).is(Blocks.BEDROCK), "");
+        int journal = TerrainJournal.loadedEntries(level, mineClaim);
+        check("mine_journal_terrain", journal > 0 && journal <= 20 * 20 * (MY1 - MY0 + 2) && !mineClaim.journalChunks.isEmpty(),
+                journal + " bloc(s) d'origine retenus dans " + mineClaim.journalChunks.size() + " chunk(s)");
+        int outside = 0;
+        for (BlockPos p : TerrainJournal.positions(level, mineClaim))
+            if (p.getX() < MX || p.getX() > MX + 19 || p.getZ() < MZ || p.getZ() > MZ + 19 || p.getY() < MY0 - 1 || p.getY() > MY1) outside++;
+        check("mine_journal_limite_a_la_boite", outside == 0, outside + " hors de la boîte");
         // melange 50 / 50 puis regeneration manuelle
         List<fr.cobblepulse.claims.mine.Mines.Entry> l = new ArrayList<>();
         l.add(new fr.cobblepulse.claims.mine.Mines.Entry("minecraft:stone", 50));
@@ -941,6 +965,8 @@ public final class SelfTest {
         carolClaim = cr.claim();
         check("mine_claim_joueur_hote", cr.ok(), cr.message());
         if (carolClaim == null) return;
+        subBefore = boxHash(MX + 102, MY0 - 1, MZ + 2, MX + 110, MY0 + 4, MZ + 10);
+        subOldFloor = level.getBlockState(new BlockPos(MX + 105, MY0 - 1, MZ + 5));
         ClaimManager.Result s = ClaimManager.createSub(staff, carolClaim, MX + 102, MZ + 2, MX + 110, MZ + 10);
         mineSub = s.claim();
         fr.cobblepulse.claims.mine.MineOps.Res ms = mineSub == null ? null : fr.cobblepulse.claims.mine.MineOps.create(staff, mineSub, MY0, MY0 + 4);
@@ -986,12 +1012,79 @@ public final class SelfTest {
         check("mine_planification_une_fois", m.last_regen == before, "");
         m.regen_time = "";
         fr.cobblepulse.claims.mine.Mines.save();
-        // suppression du claim joueur (interne) : sa mine disparait aussi
+        // profondeur changee : a la regeneration, l'ancien fond (hors de la nouvelle boite) retrouve son terrain
+        if (mineSub != null && fr.cobblepulse.claims.mine.Mines.of(mineSub) != null) {
+            for (int i = 0; i < 50 && fr.cobblepulse.claims.mine.MineRegen.running(mineSub.id); i++) fr.cobblepulse.claims.mine.MineRegen.tick(server);
+            fr.cobblepulse.claims.mine.MineOps.Res up = fr.cobblepulse.claims.mine.MineOps.update(staff, mineSub, MY0 + 1, MY0 + 4, "", true);
+            fr.cobblepulse.claims.mine.MineOps.Res rg = fr.cobblepulse.claims.mine.MineOps.regen(staff, mineSub);
+            boolean trim = TerrainRestore.pending(mineSub.id);
+            for (int i = 0; i < 50 && fr.cobblepulse.claims.mine.MineRegen.running(mineSub.id); i++) fr.cobblepulse.claims.mine.MineRegen.tick(server);
+            TerrainRestore.drain();
+            BlockPos oldFloor = new BlockPos(MX + 105, MY0 - 1, MZ + 5), newFloor = new BlockPos(MX + 105, MY0, MZ + 5);
+            check("mine_profondeur_ancien_fond_restaure", up.ok() && rg.ok() && trim && level.getBlockState(oldFloor) == subOldFloor
+                    && level.getBlockState(newFloor).is(Blocks.BEDROCK) && level.getBlockState(new BlockPos(MX + 102, MY0 - 1, MZ + 5)) != Blocks.BEDROCK.defaultBlockState(),
+                    up.message() + " / " + rg.message() + " / ancien fond : " + level.getBlockState(oldFloor));
+            check("mine_profondeur_journal_garde", TerrainJournal.loadedEntries(level, mineSub) > 0, "");
+        }
+        // suppression du claim joueur (staff) : la parcelle de minage disparait et le terrain d'avant revient
         if (carolClaim != null) {
             int sid = mineSub == null ? -1 : mineSub.id;
-            ClaimManager.delete(carolClaim);
-            check("mine_supprimee_avec_claim", fr.cobblepulse.claims.mine.Mines.get(sid) == null, "");
+            boolean announce = ClaimOps.minesToRestore(carolClaim);
+            ClaimOps.Res del = ClaimOps.delete(staff, carolClaim);
+            check("mine_supprimee_avec_claim", del.ok() && fr.cobblepulse.claims.mine.Mines.get(sid) == null, del.message());
+            check("mine_suppression_annoncee", announce && del.message().contains("terrain d'avant"), del.message());
+            check("mine_restauration_planifiee", TerrainRestore.pending(sid), "travaux=" + TerrainRestore.pendingJobs());
+            ClaimManager.Result again = ClaimManager.create(bob, "minecraft:overworld", MX + 102, MZ + 2, MX + 110, MZ + 10, false);
+            check("mine_reclamation_bloquee_pendant", !again.ok() && again.message().contains("restauration"), again.message());
+            mineSubId = sid;
         }
+    }
+
+    /** Quelques ticks plus tard : la parcelle de minage est redevenue le terrain d'avant. */
+    private static void minesRestored() {
+        if (mineSubId < 0) return;
+        check("mine_restauration_terminee", !TerrainRestore.pending(mineSubId), "travaux=" + TerrainRestore.pendingJobs());
+        long now = boxHash(MX + 102, MY0 - 1, MZ + 2, MX + 110, MY0 + 4, MZ + 10);
+        int bedrock = 0;
+        for (int x = MX + 102; x <= MX + 110; x++) for (int z = MZ + 2; z <= MZ + 10; z++) for (int y = MY0 - 1; y <= MY0 + 4; y++)
+            if (level.getBlockState(new BlockPos(x, y, z)).is(Blocks.BEDROCK)) bedrock++;
+        check("mine_terrain_d_avant", now == subBefore && bedrock == 0, "bedrock restante=" + bedrock);
+        check("mine_sans_objet_au_sol", level.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(MX + 101, MY0 - 3, MZ + 1, MX + 112, MY0 + 8, MZ + 12)).isEmpty(), "");
+        ClaimManager.Result again = ClaimManager.create(bob, "minecraft:overworld", MX + 102, MZ + 2, MX + 110, MZ + 10, false);
+        check("mine_reclamation_apres", again.ok(), again.message());
+        if (again.ok()) ClaimManager.delete(again.claim());
+    }
+
+    private static int restartMine = -1;
+    private static long restartBefore;
+
+    /** Apres redemarrage : le journal de la mine a ete sauvegarde avec les chunks ; on supprime le claim. */
+    private static void minesDeleteAfterRestart() {
+        JsonObject e;
+        try {
+            e = JsonParser.parseString(Files.readString(expectFile(), StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (Exception ex) {
+            check("persistance_mine_journal", false, ex.toString());
+            return;
+        }
+        Claim c = e.has("mine") ? ClaimManager.get(e.get("mine").getAsInt()) : null;
+        if (c == null) {
+            check("persistance_mine_journal", false, "claim de la mine absent");
+            return;
+        }
+        for (long k : c.journalChunks) level.getChunk((int) k, (int) (k >> 32));
+        int n = TerrainJournal.loadedEntries(level, c);
+        check("persistance_mine_journal", n > 0, n + " bloc(s) d'origine relus depuis les chunks");
+        restartMine = c.id;
+        restartBefore = e.get("mineBefore").getAsLong();
+        ClaimOps.Res r = ClaimOps.delete(staff, c);
+        check("persistance_mine_suppression", r.ok() && r.message().contains("terrain d'avant"), r.message());
+    }
+
+    private static void minesRestoredAfterRestart() {
+        if (restartMine < 0) return;
+        check("persistance_mine_terrain_restaure", !TerrainRestore.pending(restartMine) && boxHash(MX, MY0 - 1, MZ, MX + 19, MY1, MZ + 19) == restartBefore,
+                "travaux=" + TerrainRestore.pendingJobs());
     }
 
     private static void minesPersist() {
@@ -1133,6 +1226,10 @@ public final class SelfTest {
         e.addProperty("sub", home.children.get(0).id);
         e.addProperty("total", a.total());
         e.addProperty("used", ClaimManager.usedBlocks(alice.getUUID()));
+        if (mineClaim != null) {
+            e.addProperty("mine", mineClaim.id);
+            e.addProperty("mineBefore", mineBefore);
+        }
         try {
             Files.writeString(expectFile(), e.toString(), StandardCharsets.UTF_8);
         } catch (Exception ex) {
@@ -1144,6 +1241,8 @@ public final class SelfTest {
 
     private static void phase2() {
         step(1, SelfTest::minesPersist);
+        step(1, SelfTest::minesDeleteAfterRestart);
+        step(20, SelfTest::minesRestoredAfterRestart);
         step(1, () -> {
             JsonObject e;
             try {
